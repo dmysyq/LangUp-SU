@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Colors -->
+    <color name="primary">#58CC02</color>
+    <color name="primary_dark">#4CAF00</color>
+    <color name="primary_light">#7ED321</color>
+    <color name="secondary">#1CB0F6</color>
+    <color name="secondary_dark">#0D8ED9</color>
+    <color name="accent">#FF4B4B</color>
+    <color name="accent_dark">#E53935</color>
+
+    <!-- Base Colors -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00000000</color>
+
+    <!-- Background Colors -->
+    <color name="background_primary">#FFFFFF</color>
+    <color name="background_secondary">#F7F7F7</color>
+    <color name="background_tertiary">#EFEFEF</color>
+    <color name="background_dark">#1F1F1F</color>
+    <color name="background_container">#FFFFFF</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">#3C3C3C</color>
+    <color name="text_secondary">#6B6B6B</color>
+    <color name="text_tertiary">#51514F</color>
+    <color name="text_light">#9E9E9E</color>
+    <color name="text_dark">#5A5A5A</color>
+    <color name="text_blue">#1CB0F6</color>
+    <color name="text_gray">#565654</color>
+    <color name="text_twitter">#1DA5EF</color>
+
+    <!-- Button Colors -->
+    <color name="button_text">#FFFFFF</color>
+    <color name="button_primary">#58CC02</color>
+    <color name="button_green">#72C035</color>
+    <color name="button_primary_pressed">#4CAF00</color>
+    <color name="button_secondary">#1CB0F6</color>
+    <color name="button_secondary_pressed">#0D8ED9</color>
+
+    <!-- Social Colors -->
+    <color name="google">#d34836</color>
+    <color name="facebook">#3b5998</color>
+
+    <!-- Border Colors -->
+    <color name="border_light">#EAEAE8</color>
+    <color name="border_gray">#E5E5E3</color>
+    <color name="border_default">#DDDDDD</color>
+
+    <!-- Component Colors -->
+    <color name="switch_thumb">#1BB1F7</color>
+    <color name="switch_track">#801BB1F7</color>
+    <color name="divider">#E0E0E0</color>
+    <color name="shadow">#1A000000</color>
+
+    <!-- Chip Colors -->
+    <color name="chip_background">#F7F7F7</color>
+    <color name="chip_background_selected">#E5F2FF</color>
+    <color name="chip_text">#3C3C3C</color>
+    <color name="chip_text_selected">#1CB0F6</color>
+    <color name="chip_stroke">#E0E0E0</color>
+    <color name="chip_stroke_selected">#1CB0F6</color>
+
+    <!-- Status Colors -->
+    <color name="success">#58CC02</color>
+    <color name="error">#FF4B4B</color>
+    <color name="warning">#FFB800</color>
+    <color name="correct_answer">#4CAF50</color>
+    <color name="wrong_answer">#F44336</color>
+    <color name="colorPrimaryWelcomeActivity">#9E9E9E</color>
+    <color name="colorPrimaryMainActivity">#9E9E9E</color>
+    <color name="character_name">#1A1F46</color>
+    <color name="stage_direction">#F44336</color>
+</resources>

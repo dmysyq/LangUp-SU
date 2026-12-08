@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background_primary">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp">
+
+        <!-- Заголовок -->
+        <RelativeLayout
+            android:id="@+id/settingsTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+
+            <ImageButton
+                android:id="@+id/backButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:src="@drawable/ic_back_arrow"
+                android:background="@color/background_primary"
+                android:padding="10dp"
+                android:layout_alignParentStart="true"/>
+
+            <TextView
+                android:id="@+id/SeriesSelection"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:fontFamily="@font/inter_bold"
+                android:foregroundGravity="center"
+                android:text="@string/settings"
+                android:textAppearance="?attr/textAppearanceHeadline6"
+                android:textColor="@color/text_light"
+                android:textSize="20sp" />
+
+            <Button
+                android:id="@+id/saveButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:backgroundTint="@color/white"
+                android:fontFamily="@font/inter_bold"
+                android:text="@string/save"
+                android:textColor="@color/text_blue" />
+
+        </RelativeLayout>
+
+        <!-- Звуковые эффекты -->
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/soundEffectsSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/settingsTitle"
+            android:background="@drawable/edittext_background"
+            android:layout_marginTop="24dp"
+            android:checked="true"
+            android:fontFamily="@font/inter_semibold"
+            android:text="@string/sound_effects"
+            android:textSize="16dp"
+            android:padding="16dp"
+            app:thumbTint="#1BB1F7"
+            app:trackTint="#801BB1F7" />
+
+        <!-- Тёмная тема -->
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/darkModeSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/soundEffectsSwitch"
+            android:background="@drawable/edittext_background"
+            android:layout_marginTop="24dp"
+            android:checked="false"
+            android:enabled="false"
+            android:fontFamily="@font/inter_semibold"
+            android:text="@string/dark_mode"
+            android:textSize="16dp"
+            android:padding="16dp"
+            app:thumbTint="#1BB1F7"
+            app:trackTint="#801BB1F7" />
+
+        <!-- Вибрация -->
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/vibrationSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/darkModeSwitch"
+            android:background="@drawable/edittext_background"
+            android:layout_marginTop="24dp"
+            android:checked="true"
+            android:fontFamily="@font/inter_semibold"
+            android:text="@string/vibration"
+            android:textSize="16dp"
+            android:padding="16dp"
+            app:thumbTint="#1BB1F7"
+            app:trackTint="#801BB1F7" />
+
+        <!-- Язык -->
+        <TextView
+            android:id="@+id/languageTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/vibrationSwitch"
+            android:layout_marginTop="24dp"
+            android:fontFamily="@font/inter_semibold"
+            android:text="@string/language"
+            android:textSize="16dp"
+            android:textColor="@color/text_light" />
+
+        <Spinner
+            android:id="@+id/languageSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/languageTitle"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/edittext_background"
+            android:padding="16dp"
+            android:spinnerMode="dropdown"
+            android:overlapAnchor="true"
+            android:entries="@array/languages" />
+
+        <ImageButton
+            android:id="@+id/aboutAuthorsButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentBottom="true"
+            android:background="@color/background_primary"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="10dp"
+            android:src="@drawable/ic_help"
+            android:contentDescription="Об авторах" />
+
+    </RelativeLayout>
+
+</LinearLayout>

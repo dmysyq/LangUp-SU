@@ -1,0 +1,302 @@
+{
+  "series": [
+    {
+      "metadata": {
+        "id": 2,
+        "title": "Island Escape",
+        "videoUrl": "https://youtu.be/DvXiiUMhvys",
+        "country": "USA",
+        "lang": "en",
+        "accent": "Polynesian",
+        "imageUrl": "moana_banner",
+        "source": "Disney",
+        "difficulty": 4,
+        "genres": ["Animation", "Musical", "Adventure"],
+        "countries": ["USA"]
+      },
+      "content": {
+        "vocabulary": [
+          {
+            "word": "Good riddance!",
+            "translation": "Скатертью дорога!",
+            "example": "Good riddance! [exp] - Glad to be far away from something!"
+          },
+          {
+            "word": "filthy",
+            "translation": "грязный",
+            "example": "filthy [adj] - very dirty"
+          },
+          {
+            "word": "a pile",
+            "translation": "куча",
+            "example": "a pile [n] - a small collection, in the shape of a small hill"
+          },
+          {
+            "word": "pebbles",
+            "translation": "галька",
+            "example": "pebbles [n] - little rocks"
+          },
+          {
+            "word": "fatten (s/o) up",
+            "translation": "откормить (кого-либо)",
+            "example": "fatten (s/o) up [phv] - make (someone) fat"
+          },
+          {
+            "word": "a drumstick",
+            "translation": "куриная ножка",
+            "example": "a drumstick [n] - the leg of a chicken (after it has been cooked)"
+          },
+          {
+            "word": "restore",
+            "translation": "восстановить",
+            "example": "restore [v] - bring back to the original state"
+          },
+          {
+            "word": "Stay out of it!",
+            "translation": "Не вмешивайся!",
+            "example": "Stay out of it! [exp] - Don't get involved!"
+          },
+          {
+            "word": "an armpit",
+            "translation": "подмышка",
+            "example": "an armpit [n] - the area under the arm near the shoulder"
+          },
+          {
+            "word": "I did not see that coming",
+            "translation": "не ожидал этого",
+            "example": "I did not see that coming [exp] - I did not expect that to happen"
+          },
+          {
+            "word": "a curse",
+            "translation": "проклятие",
+            "example": "a curse [n] - bad luck, misfortune"
+          },
+          {
+            "word": "blast",
+            "translation": "взрывать",
+            "example": "blast [v] - hit with force"
+          },
+          {
+            "word": "a hook",
+            "translation": "крюк",
+            "example": "a hook [n] - A curved tool for catching fish"
+          },
+          {
+            "word": "Get it away from me!",
+            "translation": "Убери это от меня!",
+            "example": "Get it away from me! [exp] - Don't let it be close to me!"
+          },
+          {
+            "word": "a demigod",
+            "translation": "полубог",
+            "example": "a demigod [n] - half-human, half-god"
+          },
+          {
+            "word": "smite",
+            "translation": "поразить",
+            "example": "smite [v] - strike or hit hard (smite | smote | smote, smitten)"
+          },
+          {
+            "word": "a homing beacon",
+            "translation": "маяк",
+            "example": "a homing beacon [n] - a signal that attracts something from far away"
+          },
+          {
+            "word": "the second that",
+            "translation": "как только",
+            "example": "the second that [exp] - as soon as"
+          },
+          {
+            "word": "a pirate",
+            "translation": "пират",
+            "example": "a pirate [n] - a sea robber"
+          }
+        ],
+        "questions": [
+          {
+            "id": "q1",
+            "type": "multiple_choice",
+            "question": "Who wants Maui to take the Heart back to the island of Te Fiti?",
+            "options": [
+              "Heihei (the chicken)",
+              "Maui's tattoos",
+              "The Kakamora",
+              "Moana",
+              "Te Fiti"
+            ],
+            "correctAnswers": [1, 3]
+          },
+          {
+            "id": "q2",
+            "type": "single_choice",
+            "question": "Why does Maui refuse to go to Te Fiti at first?",
+            "options": [
+              "He wants to find his magical fish hook first.",
+              "He does not believe that Te Fiti exists.",
+              "He thinks Moana is too young.",
+              "He is afraid of the journey."
+            ],
+            "correctAnswer": 0
+          },
+          {
+            "id": "q3",
+            "type": "single_choice",
+            "question": "Why does Maui take the chicken?",
+            "options": [
+              "It knows where his fish hook is.",
+              "It has magical powers.",
+              "He wants to eat it.",
+              "It can't swim."
+            ],
+            "correctAnswer": 2
+          },
+          {
+            "id": "q4",
+            "type": "single_choice",
+            "question": "Why does Maui panic when Moana holds up the Heart?",
+            "options": [
+              "He is worried that Moana will drop it into the ocean.",
+              "He is worried that Te Fiti will see them.",
+              "He thinks it is too powerful for her.",
+              "He believes it will bring danger."
+            ],
+            "correctAnswer": 3
+          },
+          {
+            "id": "q5",
+            "type": "multiple_choice",
+            "question": "What happened when Maui first found the Heart?",
+            "options": [
+              "He sank to the bottom of the sea.",
+              "His body got covered in tattoos.",
+              "He got knocked out of the sky.",
+              "He lost his magic fish hook.",
+              "He met Gramma Tala."
+            ],
+            "correctAnswers": [2, 3]
+          },
+          {
+            "id": "q6",
+            "type": "multiple_choice",
+            "question": "What does Maui think will happen if they take the Heart to Te Fiti?",
+            "options": [
+              "They will get blasted out of the sky.",
+              "They will be able to create life.",
+              "Bad things will find them.",
+              "They will get lost.",
+              "They will die."
+            ],
+            "correctAnswers": [2, 4]
+          },
+          {
+            "id": "q7",
+            "type": "single_choice",
+            "question": "What are the Kakamora?",
+            "options": [
+              "People from the island of Te Fiti",
+              "Filthy little pebbles",
+              "Boat snacks",
+              "Pirates"
+            ],
+            "correctAnswer": 3
+          },
+          {
+            "id": "q8",
+            "type": "single_choice",
+            "question": "What is Moana's first reaction to the Kakamora?",
+            "options": [
+              "She tries to make peace with them.",
+              "She thinks they are cute.",
+              "She is terrified of them.",
+              "She wants to escape."
+            ],
+            "correctAnswer": 1
+          }
+        ],
+        "grammar": [
+          {
+            "topic": "Connectors and Conjunctions",
+            "explanation": "Choose the word and place in the sentence that most logically connects the ideas in the sentence. Use words like: to, not, is, did, are, out, from, it, that, so, what, of. Some boxes will be empty.",
+            "exercises": [
+              {
+                "id": "g1",
+                "sentence": "I'm going ___ get my hook.",
+                "options": ["to", "for", "with", ""],
+                "correctAnswer": "to"
+              },
+              {
+                "id": "g2",
+                "sentence": "You have yours, and I'm ___ Maui without mine.",
+                "options": ["not", "is", "are", ""],
+                "correctAnswer": "not"
+              },
+              {
+                "id": "g3",
+                "sentence": "It's a beautiful cave. She ___ going to love it.",
+                "options": ["is", "are", "to", ""],
+                "correctAnswer": "is"
+              },
+              {
+                "id": "g4",
+                "sentence": "I ___ not see that coming.",
+                "options": ["did", "is", "are", ""],
+                "correctAnswer": "did"
+              },
+              {
+                "id": "g5",
+                "sentence": "What is your problem? ___ you afraid of it?",
+                "options": ["Are", "Is", "Did", ""],
+                "correctAnswer": "Are"
+              },
+              {
+                "id": "g6",
+                "sentence": "The second I took it, I got blasted ___ of the sky.",
+                "options": ["out", "from", "to", ""],
+                "correctAnswer": "out"
+              },
+              {
+                "id": "g7",
+                "sentence": "Get it away ___ me.",
+                "options": ["from", "to", "out", ""],
+                "correctAnswer": "from"
+              },
+              {
+                "id": "g8",
+                "sentence": "If you don't put ___ away, bad things ___ going to come for it.",
+                "options": ["it", "that", "are", ""],
+                "correctAnswers": ["it", "are"]
+              },
+              {
+                "id": "g9",
+                "sentence": "You are going to ___ us killed!",
+                "options": ["get", "to", "for", ""],
+                "correctAnswer": "get"
+              },
+              {
+                "id": "g10",
+                "sentence": "I'm going to get us to Te Fiti ___ you can put it back.",
+                "options": ["so", "that", "for", ""],
+                "correctAnswer": "so"
+              },
+              {
+                "id": "g11",
+                "sentence": "Murdering little pirates. I wonder ___ they're here for.",
+                "options": ["what", "for", "to", ""],
+                "correctAnswer": "what"
+              },
+              {
+                "id": "g12",
+                "sentence": "They're kind ___ cute.",
+                "options": ["of", "for", "to", ""],
+                "correctAnswer": "of"
+              }
+            ]
+          }
+        ],
+        "transcript": {
+          "full": "Maui: No. I'm not going to Te Fiti with some kid. I'm going to get my hook. You have yours, and I'm not Maui without mine. Okay, talk to the back.\n\nMaui: Boat snack.\n\nMaui: Good riddance, you filthy pile of pebbles.\n\nMaui: Oh, no, no, no. Don't look at me like that. It's a beautiful cave. She's going to love it. And I'm going to love you in my belly. Now, let's fatten you up, drumstick.\n\nMaui: I could watch that all day. Okay. Enjoy the island. Maui, out.\n\nMoana: No! Stop! Hey! You have to put back the Heart!\n\nMaui: (I) Did not see that coming.\n\nMoana: I am Moana of Motun...\n\nMaui: It was Moana, right?\n\nMoana: Yes. And you will restore the Heart!\n\nMaui: All right. I'm out. Oh, come on!\n\nMoana: What is your problem? Are you afraid of it?\n\nMaui: No! No. I'm not afraid. Stay out of it, or you're sleeping in my armpit. You, stop it. That is not a heart. It is a curse. The second I took it, I got blasted out of the sky and I lost my hook. Get it away from me.\n\nMoana: Get this away?\n\nMaui: Hey, hey, hey! I'm a demigod, okay? Stop that. I will smite you! You want to get smote? Smotten? Listen, that thing doesn't give you power to create life. It's a homing beacon of death. If you don't put it away, bad things are going to come for it.\n\nMoana: Come for this? The Heart? You mean this heart right here? Come and get it!\n\nMaui: You are going to get us killed!\n\nMoana: No, I'm going to get us to Te Fiti so you can put it back. Thank you. You're welcome.\n\nMaui: Kakamora.\n\nMoana: Kaka-what?\n\nMaui: Murdering little pirates. I wonder what they're here for.\n\nMoana: They're kind of cute."
+        }
+      }
+    }
+  ]
+}
