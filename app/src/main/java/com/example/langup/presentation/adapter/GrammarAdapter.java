@@ -12,7 +12,9 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.langup.R;
 import com.example.langup.presentation.ui.grammar.GrammarExercise;
+import com.example.langup.presentation.util.Anim;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.radiobutton.MaterialRadioButton;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,17 +39,22 @@ public class GrammarAdapter extends RecyclerView.Adapter<GrammarAdapter.GrammarV
     @Override
     public void onBindViewHolder(@NonNull GrammarViewHolder holder, int position) {
         GrammarExercise exercise = exercises.get(position);
+        holder.exerciseNumber.setText(holder.itemView.getContext()
+                .getString(R.string.question_number, position + 1));
         holder.sentenceTextView.setText(exercise.getSentence());
         holder.optionsRadioGroup.setOnCheckedChangeListener(null);
         holder.optionsRadioGroup.removeAllViews();
         holder.checkButton.setEnabled(!exercise.isAnswered());
         List<RadioButton> radioButtons = new ArrayList<>();
         for (int i = 0; i < exercise.getOptions().size(); i++) {
-            RadioButton radioButton = new RadioButton(holder.itemView.getContext());
+            RadioButton radioButton = new MaterialRadioButton(holder.itemView.getContext());
             radioButton.setText(exercise.getOptions().get(i));
             radioButton.setEnabled(!exercise.isAnswered());
             radioButtons.add(radioButton);
-            holder.optionsRadioGroup.addView(radioButton);
+            RadioGroup.LayoutParams params = new RadioGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            params.bottomMargin = (int) (8 * holder.itemView.getResources().getDisplayMetrics().density);
+            holder.optionsRadioGroup.addView(radioButton, params);
         }
         if (exercise.getSelectedAnswer() != null) {
             for (int i = 0; i < exercise.getOptions().size(); i++) {
@@ -63,18 +70,18 @@ public class GrammarAdapter extends RecyclerView.Adapter<GrammarAdapter.GrammarV
                 String option = button.getText().toString();
                 if (option.equals(exercise.getSelectedAnswer())) {
                     if (exercise.isCorrect()) {
-                        button.setBackgroundColor(ContextCompat.getColor(button.getContext(), R.color.correct_answer_light));
+                        button.setBackgroundResource(R.drawable.bg_option_correct);
                     } else {
-                        button.setBackgroundColor(ContextCompat.getColor(button.getContext(), R.color.wrong_answer_light));
+                        button.setBackgroundResource(R.drawable.bg_option_wrong);
                     }
                 } else if (option.equals(exercise.getCorrectAnswer())) {
                     if (!option.equals(exercise.getSelectedAnswer())) {
-                        button.setBackgroundColor(ContextCompat.getColor(button.getContext(), R.color.warning_light));
+                        button.setBackgroundResource(R.drawable.bg_option_hint);
                     } else {
-                        button.setBackgroundColor(ContextCompat.getColor(button.getContext(), R.color.correct_answer_light));
+                        button.setBackgroundResource(R.drawable.bg_option_correct);
                     }
                 } else {
-                    button.setBackgroundColor(0x00000000);
+                    button.setBackgroundResource(R.drawable.bg_option);
                 }
                 button.setEnabled(false);
             }
@@ -92,6 +99,11 @@ public class GrammarAdapter extends RecyclerView.Adapter<GrammarAdapter.GrammarV
                 exercise.setSelectedAnswer(selectedAnswer);
                 updateAnswerColors(holder, exercise);
                 holder.checkButton.setEnabled(false);
+                if (exercise.isCorrect()) {
+                    Anim.pulse(holder.itemView);
+                } else {
+                    Anim.shake(holder.itemView);
+                }
                 for (int i = 0; i < holder.optionsRadioGroup.getChildCount(); i++) {
                     holder.optionsRadioGroup.getChildAt(i).setEnabled(false);
                 }
@@ -115,18 +127,18 @@ public class GrammarAdapter extends RecyclerView.Adapter<GrammarAdapter.GrammarV
             String option = button.getText().toString();
             if (option.equals(exercise.getSelectedAnswer())) {
                 if (exercise.isCorrect()) {
-                    button.setBackgroundColor(ContextCompat.getColor(button.getContext(), R.color.correct_answer_light));
+                    button.setBackgroundResource(R.drawable.bg_option_correct);
                 } else {
-                    button.setBackgroundColor(ContextCompat.getColor(button.getContext(), R.color.wrong_answer_light));
+                    button.setBackgroundResource(R.drawable.bg_option_wrong);
                 }
             } else if (option.equals(exercise.getCorrectAnswer())) {
                 if (!option.equals(exercise.getSelectedAnswer())) {
-                    button.setBackgroundColor(ContextCompat.getColor(button.getContext(), R.color.warning_light));
+                    button.setBackgroundResource(R.drawable.bg_option_hint);
                 } else {
-                    button.setBackgroundColor(ContextCompat.getColor(button.getContext(), R.color.correct_answer_light));
+                    button.setBackgroundResource(R.drawable.bg_option_correct);
                 }
             } else {
-                button.setBackgroundColor(0x00000000);
+                button.setBackgroundResource(R.drawable.bg_option);
             }
         }
     }
@@ -137,12 +149,14 @@ public class GrammarAdapter extends RecyclerView.Adapter<GrammarAdapter.GrammarV
     }
 
     static class GrammarViewHolder extends RecyclerView.ViewHolder {
+        TextView exerciseNumber;
         TextView sentenceTextView;
         RadioGroup optionsRadioGroup;
         MaterialButton checkButton;
 
         GrammarViewHolder(View itemView) {
             super(itemView);
+            exerciseNumber = itemView.findViewById(R.id.exerciseNumber);
             sentenceTextView = itemView.findViewById(R.id.sentenceTextView);
             optionsRadioGroup = itemView.findViewById(R.id.optionsRadioGroup);
             checkButton = itemView.findViewById(R.id.checkButton);

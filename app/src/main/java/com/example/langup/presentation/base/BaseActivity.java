@@ -35,6 +35,8 @@ public abstract class BaseActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        // Every visible screen counts as activity (used for the streak and reminders).
+        new com.example.langup.data.local.ActivityTracker(this).recordVisit();
         String currentLanguage = localeManager.getCurrentLanguage();
         if (!currentLanguage.equals(getResources().getConfiguration().locale.getLanguage())) {
             localeManager.forceLocaleUpdate(this);

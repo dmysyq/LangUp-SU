@@ -50,8 +50,11 @@ public class TranscriptActivity extends BaseActivity {
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            titleTextView.setText(title);
+            String section = getString(R.string.transcript);
+            getSupportActionBar().setTitle(Character.toUpperCase(section.charAt(0)) + section.substring(1));
+            getSupportActionBar().setSubtitle(title);
         }
+        titleTextView.setVisibility(android.view.View.GONE);
     }
 
     private void displayTranscript(String transcript) {

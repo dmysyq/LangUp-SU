@@ -1,5 +1,6 @@
 package com.example.langup.presentation.ui.grammar;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class GrammarExercise {
@@ -10,7 +11,14 @@ public class GrammarExercise {
 
     public GrammarExercise(String sentence, List<String> options, String correctAnswer) {
         this.sentence = sentence;
-        this.options = options;
+        // Some scene files contain empty options; they render as blank choices.
+        List<String> cleaned = new ArrayList<>();
+        if (options != null) {
+            for (String o : options) {
+                if (o != null && !o.trim().isEmpty()) cleaned.add(o);
+            }
+        }
+        this.options = cleaned;
         this.correctAnswer = correctAnswer;
         this.selectedAnswer = null;
     }

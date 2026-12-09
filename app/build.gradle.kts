@@ -46,6 +46,8 @@ dependencies {
     implementation(libs.flexbox)
     implementation(libs.jsoup)
     implementation(libs.glide)
+    implementation(libs.work.runtime)
+    implementation("com.google.guava:guava:32.1.3-android") // ListenableFuture for WorkManager
     annotationProcessor(libs.compiler)
 
     // Firebase

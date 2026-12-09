@@ -42,18 +42,27 @@ public class SeriesAdapter extends RecyclerView.Adapter<SeriesAdapter.SeriesView
         Series series = seriesList.get(position);
         SeriesMetadata metadata = series.getMetadata();
         
-        Log.d("SeriesAdapter", "Binding series: " + metadata.getTitle());
         
         holder.titleTextView.setText(metadata.getTitle());
-        
-        holder.accentTextView.setText(metadata.getAccent());
-        holder.difficultyTextView.setText(String.format("Level %d", metadata.getDifficulty()));
-        
+
+        holder.difficultyTextView.setText(cefr(metadata.getDifficulty()));
+        String accent = metadata.getAccent();
+        holder.accentTextView.setText(accent);
+        holder.accentTextView.setVisibility(accent == null || accent.isEmpty() ? View.GONE : View.VISIBLE);
+
         holder.countryTextView.setText(metadata.getCountry());
-        holder.sourceTextView.setText(metadata.getSource());
-        
+        String source = metadata.getSource();
+        String country = metadata.getCountry();
+        StringBuilder meta = new StringBuilder();
+        if (source != null && !source.isEmpty()) meta.append(source);
+        if (country != null && !country.isEmpty()) {
+            if (meta.length() > 0) meta.append(" · ");
+            meta.append(country);
+        }
+        holder.sourceTextView.setText(meta);
+        holder.sourceTextView.setVisibility(meta.length() == 0 ? View.GONE : View.VISIBLE);
+
         String imageUrl = metadata.getImageUrl();
-        Log.d("SeriesAdapter", "Loading image from URL: " + imageUrl);
         
         if (imageUrl != null) {
             String assetPath = "file:///android_asset/banner/" + imageUrl + ".png";
@@ -62,17 +71,14 @@ public class SeriesAdapter extends RecyclerView.Adapter<SeriesAdapter.SeriesView
                 .placeholder(R.drawable.ic_image_placeholder)
                 .error(R.drawable.ic_image_placeholder)
                 .centerCrop()
+                .transition(com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions.withCrossFade(250))
                 .into(holder.imageView);
         } else {
             holder.imageView.setImageResource(R.drawable.ic_image_placeholder);
         }
         
-        ImageView premiumIcon = holder.itemView.findViewById(R.id.premium_icon);
-        if (metadata.isPremium()) {
-            premiumIcon.setVisibility(View.VISIBLE);
-        } else {
-            premiumIcon.setVisibility(View.GONE);
-        }
+        View premiumBadge = holder.itemView.findViewById(R.id.premium_badge);
+        premiumBadge.setVisibility(metadata.isPremium() ? View.VISIBLE : View.GONE);
         
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
@@ -84,6 +90,13 @@ public class SeriesAdapter extends RecyclerView.Adapter<SeriesAdapter.SeriesView
     @Override
     public int getItemCount() {
         return seriesList != null ? seriesList.size() : 0;
+    }
+
+    /** Maps the 1–6 difficulty used in the content files to CEFR levels. */
+    static String cefr(int difficulty) {
+        String[] levels = {"A1", "A2", "B1", "B2", "C1", "C2"};
+        if (difficulty >= 1 && difficulty <= levels.length) return levels[difficulty - 1];
+        return "—";
     }
 
     public void updateSeries(List<Series> newSeriesList) {

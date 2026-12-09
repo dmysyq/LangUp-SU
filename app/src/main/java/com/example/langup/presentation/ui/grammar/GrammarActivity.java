@@ -11,6 +11,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.langup.R;
+import com.example.langup.presentation.util.QuizUi;
 import com.example.langup.presentation.adapter.GrammarAdapter;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.gson.Gson;
@@ -27,7 +28,6 @@ public class GrammarActivity extends BaseActivity {
     private List<GrammarExercise> exercises;
     private GrammarAdapter adapter;
     private TextView answeredCounter;
-    private TextView resultTextView;
 
     @Override
     protected int getLayoutResourceId() {
@@ -49,10 +49,6 @@ public class GrammarActivity extends BaseActivity {
         loadGrammarExercises(grammarJson);
         resultButton = findViewById(R.id.resultButton);
         answeredCounter = findViewById(R.id.answeredCounter);
-        resultTextView = new TextView(this);
-        resultTextView.setTextAppearance(this, androidx.appcompat.R.style.TextAppearance_AppCompat_Large);
-        resultTextView.setVisibility(View.GONE);
-        ((ViewGroup) resultButton.getParent()).addView(resultTextView);
         resultButton.setOnClickListener(v -> showResult());
         updateResultButtonState();
     }
@@ -68,9 +64,11 @@ public class GrammarActivity extends BaseActivity {
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setDisplayShowTitleEnabled(false);
+            String section = getString(R.string.grammar);
+            getSupportActionBar().setTitle(Character.toUpperCase(section.charAt(0)) + section.substring(1));
+            getSupportActionBar().setSubtitle(title);
         }
-        titleTextView.setText(title);
+        titleTextView.setVisibility(android.view.View.GONE);
     }
 
     private void loadGrammarExercises(String grammarJson) {
@@ -106,12 +104,11 @@ public class GrammarActivity extends BaseActivity {
         int answered = 0;
         int total = exercises != null ? exercises.size() : 0;
         if (exercises != null) {
-            for (GrammarExercise ex : exercises) {
-                if (ex.isAnswered()) answered++;
+            for (GrammarExercise item : exercises) {
+                if (item.isAnswered()) answered++;
             }
         }
-        answeredCounter.setText(answered + "/" + total);
-        resultButton.setEnabled(answered == total && total > 0);
+        QuizUi.updateProgress(this, answered, total);
     }
 
     @Override
@@ -124,16 +121,11 @@ public class GrammarActivity extends BaseActivity {
         int correct = 0;
         int total = exercises != null ? exercises.size() : 0;
         if (exercises != null) {
-            for (GrammarExercise ex : exercises) {
-                if (ex.isAnswered() && ex.isCorrect()) correct++;
+            for (GrammarExercise item : exercises) {
+                if (item.isAnswered() && item.isCorrect()) correct++;
             }
         }
-        int percent = total > 0 ? (100 * correct / total) : 0;
-        String result = getString(R.string.correct_answers_count, correct, total) + " (" + percent + "%)";
-        resultTextView.setText(result);
-        resultTextView.setVisibility(View.VISIBLE);
-        resultButton.setVisibility(View.GONE);
-        answeredCounter.setVisibility(View.GONE);
+        QuizUi.showResult(this, correct, total);
     }
 
     private record Grammar(List<GrammarExercise> exercises) {

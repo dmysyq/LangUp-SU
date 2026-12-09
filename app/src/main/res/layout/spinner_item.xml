@@ -4,8 +4,9 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:textSize="16sp"
-    android:textColor="@color/text_light"
-    android:fontFamily="@font/inter_semibold"
-    android:padding="12dp"
+    android:textColor="@color/text_primary"
+    android:fontFamily="@font/inter_medium"
+    android:paddingVertical="10dp"
+    android:paddingHorizontal="4dp"
     android:maxLines="1"
     android:ellipsize="end" /> 

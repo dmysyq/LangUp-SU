@@ -1,79 +1,101 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand Colors -->
-    <color name="primary">#58CC02</color>
-    <color name="primary_dark">#4CAF00</color>
-    <color name="primary_light">#7ED321</color>
-    <color name="secondary">#1CB0F6</color>
-    <color name="secondary_dark">#0D8ED9</color>
-    <color name="accent">#FF4B4B</color>
-    <color name="accent_dark">#E53935</color>
+    <!--
+        LangUp palette — calm, low-saturation, easy on the eyes.
+        Primary: deep teal.  Accent: warm sand (streaks, highlights).
+        Status colours are muted versions of green / coral / amber.
+    -->
 
-    <!-- Base Colors -->
+    <!-- Brand -->
+    <color name="primary">#2F7D6D</color>
+    <color name="primary_dark">#246356</color>
+    <color name="primary_light">#5E9E90</color>
+    <color name="primary_container">#E1EFEB</color>
+    <color name="on_primary_container">#16443A</color>
+    <color name="secondary">#5B7A99</color>
+    <color name="secondary_dark">#46607A</color>
+    <color name="secondary_container">#E6EDF4</color>
+    <color name="accent">#D9935A</color>
+    <color name="accent_dark">#B9773F</color>
+    <color name="accent_container">#F8EBDF</color>
+
+    <!-- Base -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="transparent">#00000000</color>
 
-    <!-- Background Colors -->
-    <color name="background_primary">#FFFFFF</color>
-    <color name="background_secondary">#F7F7F7</color>
-    <color name="background_tertiary">#EFEFEF</color>
-    <color name="background_dark">#1F1F1F</color>
+    <!-- Backgrounds / surfaces -->
+    <color name="background_primary">#F6F5F1</color>
+    <color name="background_secondary">#EFEEE9</color>
+    <color name="background_tertiary">#E8E7E1</color>
+    <color name="background_dark">#1C2124</color>
     <color name="background_container">#FFFFFF</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="scrim">#66141A1C</color>
 
-    <!-- Text Colors -->
-    <color name="text_primary">#3C3C3C</color>
-    <color name="text_secondary">#6B6B6B</color>
-    <color name="text_tertiary">#51514F</color>
-    <color name="text_light">#9E9E9E</color>
-    <color name="text_tertiary_light">#EFEFEF</color>
-    <color name="text_dark">#5A5A5A</color>
-    <color name="text_blue">#1CB0F6</color>
-    <color name="text_gray">#565654</color>
-    <color name="text_twitter">#1DA5EF</color>
+    <!-- Text -->
+    <color name="text_primary">#1F2A2E</color>
+    <color name="text_secondary">#5E6A6E</color>
+    <color name="text_tertiary">#3E4A4E</color>
+    <color name="text_light">#8C979A</color>
+    <color name="text_tertiary_light">#F6F5F1</color>
+    <color name="text_dark">#2B3639</color>
+    <color name="text_blue">#2F7D6D</color>
+    <color name="text_gray">#5E6A6E</color>
+    <color name="text_twitter">#2F7D6D</color>
 
-    <!-- Button Colors -->
+    <!-- Buttons -->
     <color name="button_text">#FFFFFF</color>
-    <color name="button_primary">#58CC02</color>
-    <color name="button_green">#72C035</color>
-    <color name="button_primary_pressed">#4CAF00</color>
-    <color name="button_secondary">#1CB0F6</color>
-    <color name="button_secondary_pressed">#0D8ED9</color>
+    <color name="button_primary">#2F7D6D</color>
+    <color name="button_green">#2F7D6D</color>
+    <color name="button_primary_pressed">#246356</color>
+    <color name="button_secondary">#5B7A99</color>
+    <color name="button_secondary_pressed">#46607A</color>
 
-    <!-- Social Colors -->
-    <color name="google">#d34836</color>
-    <color name="facebook">#3b5998</color>
+    <!-- Social -->
+    <color name="google">#C5574A</color>
+    <color name="facebook">#4C6496</color>
 
-    <!-- Border Colors -->
-    <color name="border_light">#EAEAE8</color>
-    <color name="border_gray">#E5E5E3</color>
-    <color name="border_default">#DDDDDD</color>
+    <!-- Borders -->
+    <color name="border_light">#E6E4DE</color>
+    <color name="border_gray">#DEDCD5</color>
+    <color name="border_default">#E3E1DA</color>
 
-    <!-- Component Colors -->
-    <color name="switch_thumb">#1BB1F7</color>
-    <color name="switch_track">#801BB1F7</color>
-    <color name="divider">#E0E0E0</color>
-    <color name="shadow">#1A000000</color>
+    <!-- Components -->
+    <color name="switch_thumb">#2F7D6D</color>
+    <color name="switch_track">#802F7D6D</color>
+    <color name="divider">#E6E4DE</color>
+    <color name="shadow">#14000000</color>
 
-    <!-- Chip Colors -->
-    <color name="chip_background">#F7F7F7</color>
-    <color name="chip_background_selected">#E5F2FF</color>
-    <color name="chip_text">#3C3C3C</color>
-    <color name="chip_text_selected">#1CB0F6</color>
-    <color name="chip_stroke">#E0E0E0</color>
-    <color name="chip_stroke_selected">#1CB0F6</color>
+    <!-- Chips -->
+    <color name="chip_background">#FFFFFF</color>
+    <color name="chip_background_selected">#E1EFEB</color>
+    <color name="chip_text">#3E4A4E</color>
+    <color name="chip_text_selected">#16443A</color>
+    <color name="chip_stroke">#E3E1DA</color>
+    <color name="chip_stroke_selected">#2F7D6D</color>
 
-    <!-- Status Colors -->
-    <color name="success">#58CC02</color>
-    <color name="error">#FF4B4B</color>
-    <color name="warning">#FFB800</color>
-    <color name="correct_answer">#4CAF50</color>
-    <color name="wrong_answer">#F44336</color>
-    <color name="colorPrimaryWelcomeActivity">#9E9E9E</color>
-    <color name="colorPrimaryMainActivity">#9E9E9E</color>
-    <color name="character_name">#1A1F46</color>
-    <color name="stage_direction">#F44336</color>
-    <color name="correct_answer_light">#D6F5D6</color>
-    <color name="wrong_answer_light">#FFD6D6</color>
-    <color name="warning_light">#FFF7CC</color>
+    <!-- Status -->
+    <color name="success">#4E9A6B</color>
+    <color name="error">#C8635A</color>
+    <color name="warning">#D9A441</color>
+    <color name="correct_answer">#4E9A6B</color>
+    <color name="wrong_answer">#C8635A</color>
+    <color name="colorPrimaryWelcomeActivity">#2F7D6D</color>
+    <color name="colorPrimaryMainActivity">#2F7D6D</color>
+    <color name="character_name">#2F7D6D</color>
+    <color name="stage_direction">#9A8F84</color>
+    <color name="correct_answer_light">#E3F1E7</color>
+    <color name="wrong_answer_light">#F7E4E1</color>
+    <color name="warning_light">#F8EFD9</color>
+
+    <!-- Exercise tiles (soft tints) -->
+    <color name="tile_vocab">#E1EFEB</color>
+    <color name="tile_vocab_icon">#2F7D6D</color>
+    <color name="tile_questions">#E6EDF4</color>
+    <color name="tile_questions_icon">#5B7A99</color>
+    <color name="tile_grammar">#F8EBDF</color>
+    <color name="tile_grammar_icon">#B9773F</color>
+    <color name="tile_transcript">#EEE8F2</color>
+    <color name="tile_transcript_icon">#7D6B8E</color>
 </resources>

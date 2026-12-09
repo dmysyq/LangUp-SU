@@ -4,14 +4,15 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/background_primary">
+    android:background="@color/background_primary"
+    android:fitsSystemWindows="true">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
-        style="@style/Toolbar.LangUp"
+        style="@style/Toolbar.LangUp.Exercise"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:elevation="4dp">
+>
 
         <TextView
             android:id="@+id/titleTextView"
@@ -30,14 +31,16 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="20dp">
 
             <TextView
                 android:id="@+id/scriptTextView"
                 style="@style/TextAppearance.LangUp.Body1"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:lineSpacingExtra="8dp" />
+                android:background="@drawable/bg_card"
+                android:padding="20dp"
+                android:lineSpacingExtra="6dp" />
 
         </LinearLayout>
 

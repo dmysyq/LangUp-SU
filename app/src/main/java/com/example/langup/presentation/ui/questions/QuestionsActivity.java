@@ -11,6 +11,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.langup.R;
+import com.example.langup.presentation.util.QuizUi;
 import com.example.langup.domain.model.SeriesContent.Question;
 import com.example.langup.presentation.adapter.QuestionsAdapter;
 import com.google.android.material.snackbar.Snackbar;
@@ -30,7 +31,6 @@ public class QuestionsActivity extends BaseActivity {
     private List<Question> questions;
     private QuestionsAdapter adapter;
     private TextView answeredCounter;
-    private TextView resultTextView;
 
     @Override
     protected int getLayoutResourceId() {
@@ -53,10 +53,6 @@ public class QuestionsActivity extends BaseActivity {
         loadQuestions(questionsJson);
         resultButton = findViewById(R.id.resultButton);
         answeredCounter = findViewById(R.id.answeredCounter);
-        resultTextView = new TextView(this);
-        resultTextView.setTextAppearance(this, androidx.appcompat.R.style.TextAppearance_AppCompat_Large);
-        resultTextView.setVisibility(View.GONE);
-        ((ViewGroup) resultButton.getParent()).addView(resultTextView);
         resultButton.setOnClickListener(v -> showResult());
         updateResultButtonState();
     }
@@ -68,13 +64,15 @@ public class QuestionsActivity extends BaseActivity {
     }
 
     private void setupToolbar(String title) {
-        Log.d(TAG, "setupToolbar: Setting up toolbar with title = " + title);
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            titleTextView.setText(title);
+            String section = getString(R.string.questions_title);
+            getSupportActionBar().setTitle(Character.toUpperCase(section.charAt(0)) + section.substring(1));
+            getSupportActionBar().setSubtitle(title);
         }
+        titleTextView.setVisibility(android.view.View.GONE);
     }
 
     private void setupRecyclerView() {
@@ -129,12 +127,11 @@ public class QuestionsActivity extends BaseActivity {
         int answered = 0;
         int total = questions != null ? questions.size() : 0;
         if (questions != null) {
-            for (Question q : questions) {
-                if (q.isAnswered()) answered++;
+            for (Question item : questions) {
+                if (item.isAnswered()) answered++;
             }
         }
-        answeredCounter.setText(answered + "/" + total);
-        resultButton.setEnabled(answered == total && total > 0);
+        QuizUi.updateProgress(this, answered, total);
     }
 
     @Override
@@ -147,15 +144,10 @@ public class QuestionsActivity extends BaseActivity {
         int correct = 0;
         int total = questions != null ? questions.size() : 0;
         if (questions != null) {
-            for (Question q : questions) {
-                if (q.isAnswered() && q.isCorrect()) correct++;
+            for (Question item : questions) {
+                if (item.isAnswered() && item.isCorrect()) correct++;
             }
         }
-        int percent = total > 0 ? (100 * correct / total) : 0;
-        String result = getString(R.string.correct_answers_count, correct, total) + " (" + percent + "%)";
-        resultTextView.setText(result);
-        resultTextView.setVisibility(View.VISIBLE);
-        resultButton.setVisibility(View.GONE);
-        answeredCounter.setVisibility(View.GONE);
+        QuizUi.showResult(this, correct, total);
     }
 } 

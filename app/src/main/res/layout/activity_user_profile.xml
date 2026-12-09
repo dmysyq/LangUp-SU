@@ -3,270 +3,328 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/background_primary">
+    android:background="@color/background_primary"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <!-- Header -->
-    <RelativeLayout
+    <!-- Top bar -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="16dp">
+        android:layout_height="?attr/actionBarSize"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp">
 
         <ImageButton
             android:id="@+id/backButton"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:layout_alignParentStart="true"
-            android:layout_centerVertical="true"
-            android:background="@null"
-            android:src="@drawable/ic_back_arrow"
-            android:contentDescription="@string/back" />
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/text_primary" />
 
         <TextView
-            android:layout_width="wrap_content"
+            style="@style/TextAppearance.LangUp.Headline2"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
-            android:text="@string/account"
-            android:textColor="@color/text_light"
-            android:textSize="18sp"
-            android:fontFamily="@font/inter_semibold" />
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="@string/profile" />
 
         <TextView
             android:id="@+id/saveButton"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
-            android:text="@string/save"
-            android:textColor="@color/text_blue"
-            android:textSize="16sp"
-            android:fontFamily="@font/inter_semibold"
-            android:background="?attr/selectableItemBackground"
+            android:layout_height="40dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_tag_primary"
             android:clickable="true"
             android:focusable="true"
-            android:padding="8dp" />
-    </RelativeLayout>
+            android:fontFamily="@font/inter_semibold"
+            android:gravity="center"
+            android:paddingHorizontal="16dp"
+            android:text="@string/save"
+            android:textColor="@color/on_primary_container"
+            android:textSize="14sp" />
+    </LinearLayout>
 
-    <!-- Profile Fields -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
 
         <LinearLayout
+            android:id="@+id/profileContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingHorizontal="20dp"
+            android:paddingBottom="28dp">
 
-            <!-- Avatar Section -->
+            <!-- Avatar -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
                 android:gravity="center"
-                android:padding="16dp">
+                android:orientation="vertical"
+                android:paddingVertical="12dp">
 
                 <com.google.android.material.imageview.ShapeableImageView
                     android:id="@+id/avatarImageView"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginBottom="8dp"
+                    android:layout_width="96dp"
+                    android:layout_height="96dp"
+                    android:background="@color/primary_container"
+                    android:padding="2dp"
                     android:scaleType="centerCrop"
                     android:src="@drawable/default_avatar"
-                    app:shapeAppearanceOverlay="@style/CircleImageView" />
+                    app:shapeAppearanceOverlay="@style/CircleImageView"
+                    app:strokeColor="@color/surface"
+                    app:strokeWidth="3dp" />
 
                 <TextView
                     android:id="@+id/changeAvatarButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/change_avatar"
-                    android:textColor="@color/text_blue"
-                    android:textSize="16sp"
-                    android:fontFamily="@font/inter_semibold"
+                    android:layout_marginTop="8dp"
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true"
-                    android:padding="8dp" />
+                    android:fontFamily="@font/inter_semibold"
+                    android:padding="8dp"
+                    android:text="@string/change_avatar"
+                    android:textAllCaps="false"
+                    android:textColor="@color/primary"
+                    android:textSize="14sp" />
             </LinearLayout>
 
-            <!-- Name Field -->
+            <!-- Account -->
             <TextView
+                style="@style/TextAppearance.LangUp.Overline"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/name"
-                android:textColor="@color/text_light"
-                android:textSize="14sp"
-                android:fontFamily="@font/inter_semibold"
-                android:layout_marginBottom="4dp" />
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/profile_section_account" />
 
-            <EditText
-                android:id="@+id/nameEditText"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/edittext_background"
-                android:padding="12dp"
-                android:textColor="@color/text_light"
-                android:textSize="16sp"
-                android:fontFamily="@font/inter_semibold"
-                android:inputType="textPersonName"
-                android:layout_marginBottom="16dp" />
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="16dp">
 
-            <!-- Username Field -->
+                <TextView
+                    style="@style/TextAppearance.LangUp.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/name" />
+
+                <EditText
+                    android:id="@+id/nameEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/edittext_background"
+                    android:fontFamily="@font/inter"
+                    android:importantForAutofill="no"
+                    android:inputType="textPersonName"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
+
+                <TextView
+                    style="@style/TextAppearance.LangUp.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/username" />
+
+                <EditText
+                    android:id="@+id/usernameEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/edittext_background"
+                    android:fontFamily="@font/inter"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
+
+                <TextView
+                    style="@style/TextAppearance.LangUp.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/email" />
+
+                <EditText
+                    android:id="@+id/emailEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/edittext_background"
+                    android:fontFamily="@font/inter"
+                    android:importantForAutofill="no"
+                    android:inputType="textEmailAddress"
+                    android:textColor="@color/text_light"
+                    android:textSize="16sp"
+                    android:enabled="false" />
+
+            </LinearLayout>
+
+            <!-- Subscription -->
             <TextView
+                style="@style/TextAppearance.LangUp.Overline"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/username"
-                android:textColor="@color/text_light"
-                android:textSize="14sp"
-                android:fontFamily="@font/inter_semibold"
-                android:layout_marginBottom="4dp" />
-
-            <EditText
-                android:id="@+id/usernameEditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/edittext_background"
-                android:padding="12dp"
-                android:textColor="@color/text_light"
-                android:textSize="16sp"
-                android:fontFamily="@font/inter_semibold"
-                android:inputType="text"
-                android:layout_marginBottom="16dp" />
-
-            <!-- Email Field -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/email"
-                android:textColor="@color/text_light"
-                android:textSize="14sp"
-                android:fontFamily="@font/inter_semibold"
-                android:layout_marginBottom="4dp" />
-
-            <EditText
-                android:id="@+id/emailEditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/edittext_background"
-                android:padding="12dp"
-                android:textColor="@color/text_light"
-                android:textSize="16sp"
-                android:fontFamily="@font/inter_semibold"
-                android:inputType="textEmailAddress"
-                android:enabled="false" />
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/profile_section_subscription" />
 
             <LinearLayout
                 android:id="@+id/subscriptionPanel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
                 android:orientation="vertical"
-                android:background="@drawable/edittext_background"
-                android:padding="16dp"
-                android:layout_marginBottom="16dp">
+                android:padding="16dp">
 
-                <TextView
-                    android:id="@+id/subscriptionStatus"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Подписка: Нет"
-                    android:textColor="@color/text_light"
-                    android:textSize="16sp"
-                    android:fontFamily="@font/inter_semibold" />
-
-                <TextView
-                    android:id="@+id/subscriptionDate"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Срок подписки: -"
-                    android:textColor="@color/text_light"
-                    android:textSize="14sp"
-                    android:fontFamily="@font/inter_regular"
-                    android:layout_marginTop="4dp" />
-
-                <Button
-                    android:id="@+id/subscribeButton"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Оформить подписку"
-                    android:textColor="@color/white"
-                    android:backgroundTint="@color/text_blue"
-                    android:layout_marginTop="12dp"
-                    android:fontFamily="@font/inter_bold"/>
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_rounded_tile"
+                        android:backgroundTint="@color/accent_container">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_star"
+                            app:tint="@color/accent_dark" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/subscriptionStatus"
+                            style="@style/TextAppearance.LangUp.Title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+
+                        <TextView
+                            android:id="@+id/subscriptionDate"
+                            style="@style/TextAppearance.LangUp.Body2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/subscribeButton"
+                    style="@style/Button.LangUp.Tonal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/subscribe_now" />
             </LinearLayout>
 
-            <!-- Preferences Section -->
+            <!-- Interests -->
             <TextView
+                style="@style/TextAppearance.LangUp.Overline"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/preferences_title"
-                android:textColor="@color/text_light"
-                android:textSize="14sp"
-                android:fontFamily="@font/inter_semibold"
-                style="@style/SectionTitle"/>
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/profile_section_interests" />
 
-            <!-- Genres -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/genres_title"
-                android:textColor="@color/text_light"
-                android:textSize="14sp"
-                android:fontFamily="@font/inter_semibold"
-                style="@style/SubsectionTitle"/>
-
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/genresChipGroup"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                style="@style/PreferenceChipGroup"/>
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingBottom="16dp">
 
-            <!-- Countries -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/countries_title"
-                android:textColor="@color/text_light"
-                android:textSize="14sp"
-                android:fontFamily="@font/inter_semibold"
-                style="@style/SubsectionTitle"/>
+                <TextView
+                    style="@style/TextAppearance.LangUp.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/genres_title" />
 
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/countriesChipGroup"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                style="@style/PreferenceChipGroup"/>
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/genresChipGroup"
+                    style="@style/ChipGroup.LangUp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
 
-            <!-- Sources -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/sources_title"
-                android:textAppearance="?attr/textAppearanceHeadline6"
-                android:layout_marginTop="16dp"/>
+                <TextView
+                    style="@style/TextAppearance.LangUp.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/countries_title" />
 
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/sourcesChipGroup"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:chipSpacingHorizontal="8dp"
-                app:chipSpacingVertical="8dp"/>
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/countriesChipGroup"
+                    style="@style/ChipGroup.LangUp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
 
-            <!-- Logout Button -->
+                <TextView
+                    style="@style/TextAppearance.LangUp.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/sources_title" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/sourcesChipGroup"
+                    style="@style/ChipGroup.LangUp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+            </LinearLayout>
+
             <TextView
                 android:id="@+id/logoutButton"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/logout"
-                android:textColor="@color/text_light"
-                android:textSize="16sp"
-                android:fontFamily="@font/inter_semibold"
-                android:gravity="center"
-                android:background="@drawable/edittext_background"
-                android:layout_marginTop="32dp"
-                android:padding="12dp"
+                android:layout_height="56dp"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_card"
                 android:clickable="true"
-                android:focusable="true" />
+                android:drawableStart="@drawable/ic_logout"
+                android:drawablePadding="12dp"
+                android:drawableTint="@color/error"
+                android:focusable="true"
+                android:fontFamily="@font/inter_semibold"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:text="@string/logout"
+                android:textAllCaps="false"
+                android:textColor="@color/error"
+                android:textSize="15sp" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

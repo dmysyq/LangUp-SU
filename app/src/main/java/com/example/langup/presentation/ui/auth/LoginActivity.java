@@ -58,6 +58,10 @@ public class LoginActivity extends BaseActivity implements AuthManager.TokenRefr
 
         initializeViews();
         setupClickListeners();
+
+        if (savedInstanceState == null) {
+            com.example.langup.presentation.util.Anim.staggerChildren(findViewById(R.id.formContainer), 60, 45);
+        }
     }
 
     private void initializeViews() {
@@ -129,18 +133,22 @@ public class LoginActivity extends BaseActivity implements AuthManager.TokenRefr
     private boolean validateInput(String email, String password) {
         if (TextUtils.isEmpty(email)) {
             emailEditText.setError(getString(R.string.error_field_required));
+            com.example.langup.presentation.util.Anim.shake(emailEditText);
             return false;
         }
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             emailEditText.setError(getString(R.string.error_invalid_email));
+            com.example.langup.presentation.util.Anim.shake(emailEditText);
             return false;
         }
         if (TextUtils.isEmpty(password)) {
             passwordEditText.setError(getString(R.string.error_field_required));
+            com.example.langup.presentation.util.Anim.shake(passwordEditText);
             return false;
         }
         if (password.length() < 6) {
             passwordEditText.setError(getString(R.string.error_invalid_password));
+            com.example.langup.presentation.util.Anim.shake(passwordEditText);
             return false;
         }
         return true;
@@ -215,6 +223,7 @@ public class LoginActivity extends BaseActivity implements AuthManager.TokenRefr
         String email = emailEditText.getText().toString().trim();
         if (TextUtils.isEmpty(email) || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             emailEditText.setError(getString(R.string.error_invalid_email));
+            com.example.langup.presentation.util.Anim.shake(emailEditText);
             return;
         }
 

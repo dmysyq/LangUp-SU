@@ -3,63 +3,105 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/background_primary"
+    android:fitsSystemWindows="true"
     android:orientation="vertical">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
+        style="@style/Toolbar.LangUp.Exercise"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
-        android:elevation="4dp"
-        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
-        app:popupTheme="@style/ThemeOverlay.AppCompat.Light"/>
+        android:layout_height="?attr/actionBarSize" />
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
         <LinearLayout
+            android:id="@+id/sceneContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingHorizontal="20dp"
+            android:paddingBottom="28dp">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/bannerCard"
+                style="@style/Card.LangUp"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                app:cardCornerRadius="22dp"
+                app:strokeWidth="0dp">
+
+                <ImageView
+                    android:id="@+id/bannerImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@color/background_secondary"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop" />
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
                 android:id="@+id/titleTextView"
+                style="@style/TextAppearance.LangUp.Headline1"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="24sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp"/>
+                android:layout_marginTop="18dp" />
+
+            <LinearLayout
+                android:id="@+id/tagsRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/difficultyTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_tag_primary"
+                    android:fontFamily="@font/inter_semibold"
+                    android:textColor="@color/on_primary_container"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/accentTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_tag"
+                    android:fontFamily="@font/inter_medium"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/sourceTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_tag"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/inter_medium"
+                    android:maxLines="1"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/descriptionTextView"
+                style="@style/TextAppearance.LangUp.Body2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="16sp"
-                android:layout_marginBottom="16dp"/>
+                android:layout_marginTop="12dp" />
 
-            <TextView
-                android:id="@+id/difficultyTextView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="16sp"
-                android:layout_marginBottom="8dp"/>
-
-            <TextView
-                android:id="@+id/accentTextView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="16sp"
-                android:layout_marginBottom="16dp"/>
-
+            <!-- Step 1: watch -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/videoInfoCard"
+                style="@style/Card.LangUp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                app:cardCornerRadius="8dp"
-                app:cardElevation="4dp">
+                android:layout_marginTop="20dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -68,60 +110,112 @@
                     android:padding="16dp">
 
                     <TextView
+                        style="@style/TextAppearance.LangUp.Overline"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/scene_how_title" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/watch_video_first"
-                        android:textSize="16sp"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="8dp"/>
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
+                            android:background="@drawable/bg_circle"
+                            android:fontFamily="@font/inter_bold"
+                            android:gravity="center"
+                            android:text="1"
+                            android:textColor="@color/primary"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            style="@style/TextAppearance.LangUp.Body1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:text="@string/scene_step_watch"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
+                            android:background="@drawable/bg_circle"
+                            android:fontFamily="@font/inter_bold"
+                            android:gravity="center"
+                            android:text="2"
+                            android:textColor="@color/primary"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            style="@style/TextAppearance.LangUp.Body1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:text="@string/scene_step_practice"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/watchVideoButton"
+                        style="@style/Button.LangUp.Primary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="@string/watch_video"
+                        app:icon="@drawable/ic_play_circle"
+                        app:iconGravity="textStart"
+                        app:iconTint="@color/white" />
 
                     <TextView
                         android:id="@+id/videoUrlTextView"
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/design_default_color_primary"
-                        android:textSize="14sp"
-                        android:autoLink="web"
-                        android:layout_marginBottom="8dp"/>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/complete_levels_after"
-                        android:textSize="14sp"/>
-
+                        android:visibility="gone" />
                 </LinearLayout>
-
             </com.google.android.material.card.MaterialCardView>
 
-            <Button
-                android:id="@+id/vocabularyButton"
+            <TextView
+                style="@style/TextAppearance.LangUp.Headline2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="12dp"
+                android:text="@string/exercises_title" />
+
+            <LinearLayout
+                android:id="@+id/exercisesContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/vocabulary"
-                android:layout_marginBottom="8dp"/>
+                android:orientation="vertical">
 
-            <Button
-                android:id="@+id/questionsButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/questions"
-                android:layout_marginBottom="8dp"/>
+                <include
+                    android:id="@+id/vocabularyButton"
+                    layout="@layout/item_exercise_row" />
 
-            <Button
-                android:id="@+id/grammarButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/grammar"
-                android:layout_marginBottom="8dp"/>
+                <include
+                    android:id="@+id/questionsButton"
+                    layout="@layout/item_exercise_row" />
 
-            <Button
-                android:id="@+id/transcriptButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/transcript"
-                android:layout_marginBottom="8dp"/>
+                <include
+                    android:id="@+id/grammarButton"
+                    layout="@layout/item_exercise_row" />
 
+                <include
+                    android:id="@+id/transcriptButton"
+                    layout="@layout/item_exercise_row" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
-</LinearLayout> 
+</LinearLayout>

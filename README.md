@@ -50,6 +50,35 @@ The output data of the mobile application includes:
 - **Profile Data Output**: Display of user information, language proficiency level, and other settings in the personal account.
 - **Error Messages**: Informative messages for users in case of errors or malfunctions in the application.
 
+## UI redesign, animations and reminders
+
+### Design
+- **Calm, minimal palette** — deep teal primary (`#2F7D6D`), warm off-white background (`#F6F5F1`), soft sand accent for streaks; muted green/coral/amber for answer feedback. All colours live in `res/values/colors.xml`.
+- **Consistent components** — one set of button, card, chip, input and toolbar styles (`res/values/styles.xml`), Inter typography, rounded 16–20 dp corners, no heavy shadows.
+- **New icon set** — line icons (`ic_nav_*`, `ic_book`, `ic_quiz`, …) and a new adaptive launcher icon (speech bubble with an "up" arrow).
+
+### Clearer UX
+- **Onboarding** explains the app in 3 steps (pick a scene → watch → practise) with one primary action.
+- **Home** greets the user, shows the learning streak, a dismissible "How LangUp works" hint, language chips with names (not just flags), scene count, a labelled *Filters* button and a labelled bottom navigation (Home / Profile / Settings).
+- **Scene screen** shows the banner, CEFR level (A1–C2), a numbered "how to study this scene" block with a *Watch video* button, and the four exercises as cards with icon, description and item count.
+- **Exercises** have a progress bar, "N of M answered" counter, clear correct/wrong option states and an animated result screen.
+
+### Animations
+- Shared screen transitions (slide + fade) for every activity.
+- Staggered entrance animations, grid/list item animations, press-scale feedback on cards and buttons.
+- Answer feedback: pulse on correct, shake on wrong / invalid input; animated result ring and counters.
+- Helpers: `presentation/util/Anim.java`, `res/anim/*`, `res/animator/press_scale.xml`.
+
+### Inactivity reminders (push notifications)
+- `data/local/ActivityTracker` stores the last visit and a daily streak.
+- `notifications/ReminderWorker` (WorkManager, every ~3 h) shows a reminder if the user has not opened the app for 22 h+, at most once per 20 h and never at night (22:00–09:00).
+- Messages adapt to the situation: streak at risk 🔥, long absence, or a friendly nudge. Tapping opens the app.
+- Can be turned off in *Settings → Daily reminders*; *Send a test reminder* shows one immediately. Android 13+ asks for the notification permission on the home screen.
+
+### Demo video
+
+`docs/LangUp_demo.mp4` (1920×1080, about 3.5 minutes) walks through every scenario: onboarding and sign-up, the home screen with language chips and filters, a scene with vocabulary, questions, grammar and transcript, the profile, settings with a test reminder notification, and logging out and back in. It was recorded on an Android emulator; idle waiting time is shortened.
+
 ## Program Components
 
 The application consists of the following activities and classes:

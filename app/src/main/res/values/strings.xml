@@ -8,9 +8,9 @@
     <string name="close">Close</string>
     <string name="next">Next</string>
     <string name="ok">OK</string>
-    <string name="title_home">home</string>
-    <string name="title_profile">profile</string>
-    <string name="title_settings">settings</string>
+    <string name="title_home">Home</string>
+    <string name="title_profile">Profile</string>
+    <string name="title_settings">Settings</string>
     
     <!-- Authentication -->
     <string name="already_have_account">Already have an account?</string>
@@ -75,9 +75,9 @@
     <!-- Profile -->
     <string name="account">Account</string>
     <string name="by_signing_up_langup_you_agree_to_our_terms_and_privacy_policy">By signing up LangUp, you agree to our Terms and Privacy Policy.</string>
-    <string name="change_avatar">CHANGE AVATAR</string>
+    <string name="change_avatar">Change avatar</string>
     <string name="get_started">GET STARTED</string>
-    <string name="logout">LOG OUT</string>
+    <string name="logout">Log out</string>
     <string name="pick_up_where_you_left_off">Pick up where you left off.</string>
     <string name="profile">Profile</string>
     <string name="select_avatar">Select an avatar</string>
@@ -124,7 +124,7 @@
     <string name="level_4">Upper Intermediate (B2)</string>
     <string name="level_5">Advanced (C1)</string>
     <string name="level_6">Mastery (C2)</string>
-    <string name="level_selection">Select a level</string>
+    <string name="level_selection">Scene</string>
     <string name="select_level">Select Level</string>
     
     <!-- Accents -->
@@ -211,4 +211,78 @@
     <string name="subscribe">subscribe</string>
     <string name="processing">Обработка...</string>
     <string name="stripe_publishable_key">pk_test_51RPUd7P4tVIMsRBYCzX8QuIRynuOpWHVE9V5CgoDeg4zOJ2huEMdiU3nsuFBTD4lmaihlaSenQ0YQcruSbeOM96700YXo7w0NA</string>
+
+    <!-- Redesign: onboarding, home, scene, reminders -->
+    <string name="welcome_title">Learn languages through movies and series</string>
+    <string name="welcome_subtitle">Watch a short scene, then practise its words, grammar and dialogue.</string>
+    <string name="welcome_step1_title">Pick a scene</string>
+    <string name="welcome_step1_desc">Choose a clip from a movie or series that fits your level</string>
+    <string name="welcome_step2_title">Watch the video</string>
+    <string name="welcome_step2_desc">Listen to real, natural speech</string>
+    <string name="welcome_step3_title">Practise</string>
+    <string name="welcome_step3_desc">Words, questions, grammar and the full script</string>
+    <string name="welcome_get_started">Get started</string>
+    <string name="welcome_have_account">I already have an account</string>
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Log in to continue learning</string>
+    <string name="signup_title">Create your account</string>
+    <string name="signup_subtitle">It takes less than a minute</string>
+    <string name="or_continue_with">or continue with</string>
+    <string name="no_account_sign_up">No account yet? Sign up</string>
+    <string name="have_account_log_in">Already have an account? Log in</string>
+    <string name="home_greeting">Hi, %1$s</string>
+    <string name="home_greeting_default">Hi there</string>
+    <string name="home_subtitle">Pick a scene to practise today</string>
+    <string name="home_learning">I\'m learning</string>
+    <string name="home_scenes">Scenes</string>
+    <string name="home_scene_count">%1$d scenes</string>
+    <string name="home_how_title">How LangUp works</string>
+    <string name="home_how_text">1. Pick a scene  ·  2. Watch the clip  ·  3. Do the exercises</string>
+    <string name="got_it">Got it</string>
+    <string name="empty_scenes">No scenes match your filters</string>
+    <string name="streak_cd">Learning streak in days</string>
+    <string name="filters">Filters</string>
+    <string name="scene">Scene</string>
+    <string name="scene_how_title">How to study this scene</string>
+    <string name="scene_step_watch">Watch the video first — the link opens YouTube</string>
+    <string name="scene_step_practice">Then complete the exercises below in any order</string>
+    <string name="exercises_title">Exercises</string>
+    <string name="exercise_vocab_desc">Key words and phrases from the scene</string>
+    <string name="exercise_questions_desc">Check how well you understood it</string>
+    <string name="exercise_grammar_desc">Practise grammar on real sentences</string>
+    <string name="exercise_transcript_desc">Read the full dialogue</string>
+    <string name="level_chip">Level %1$s</string>
+    <string name="answered_progress">%1$d of %2$d answered</string>
+    <string name="vocab_hint">Tap the translate icon to show or hide translations</string>
+    <string name="result_great">Excellent! 🎉</string>
+    <string name="result_good">Good job! 👍</string>
+    <string name="result_practice">Keep practising 💪</string>
+    <string name="back_to_scene">Back to scene</string>
+    <string name="settings_section_learning">Learning</string>
+    <string name="settings_section_app">App</string>
+    <string name="reminders">Daily reminders</string>
+    <string name="reminders_desc">We\'ll remind you if you haven\'t practised for a day</string>
+    <string name="test_reminder">Send a test reminder</string>
+    <string name="about_authors">About the authors</string>
+    <string name="reminder_sent">Reminder sent — check your notifications</string>
+    <string name="notif_permission_denied">Notifications are disabled. You can turn them on in system settings.</string>
+    <string name="notif_channel_name">Learning reminders</string>
+    <string name="notif_channel_desc">Reminders to keep your daily learning streak</string>
+    <string name="notif_title_1">Your words miss you 👋</string>
+    <string name="notif_text_1">One short scene a day keeps your language sharp.</string>
+    <string name="notif_title_2">Don\'t lose your streak 🔥</string>
+    <string name="notif_text_2">You\'re on a %1$d-day streak. One scene is enough to keep it!</string>
+    <string name="notif_title_3">New scenes are waiting 🎬</string>
+    <string name="notif_text_3">Come back and practise with a movie clip — it takes 5 minutes.</string>
+    <string name="notif_title_long">It\'s been a while…</string>
+    <string name="notif_text_long">We haven\'t seen you for %1$d days. Ready to pick up where you left off?</string>
+    <string name="notif_action">Start a lesson</string>
+    <string name="app_tagline">Learn languages with movies</string>
+    <string name="profile_section_account">Account</string>
+    <string name="profile_section_subscription">Subscription</string>
+    <string name="profile_section_interests">Your interests</string>
+    <string name="subscription_none">No subscription</string>
+    <string name="subscription_active">Premium is active</string>
+    <string name="subscription_until">Valid until %1$s</string>
+    <string name="subscription_hint">Unlock all premium scenes</string>
 </resources>
