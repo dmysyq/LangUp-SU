@@ -74,7 +74,9 @@ public class SettingsActivity extends BaseActivity {
         soundEffectsSwitch.setChecked(preferences.getBoolean("sound_effects", true));
         vibrationSwitch.setChecked(preferences.getBoolean("vibration", true));
         
-        String currentLanguage = preferences.getString("language", "en");
+        // The interface language lives in LocaleManager; show that one, not a stale copy.
+        String currentLanguage = LocaleManager.getInstance(this).getCurrentLanguage();
+        if (currentLanguage == null) currentLanguage = preferences.getString("language", "en");
         int position = 0;
         
         switch (currentLanguage) {
