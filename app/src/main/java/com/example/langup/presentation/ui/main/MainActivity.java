@@ -234,6 +234,7 @@ public class MainActivity extends BaseActivity implements SeriesAdapter.OnSeries
         jsonLoader.loadSeries(new JsonLoader.SeriesCallback() {
             @Override
             public void onSuccess(List<Series> series) {
+                if (isFinishing() || isDestroyed()) return;
                 allSeries = series;
                 Log.d(TAG, "Loaded " + series.size() + " series");
                 applyFilters();
@@ -242,6 +243,7 @@ public class MainActivity extends BaseActivity implements SeriesAdapter.OnSeries
 
             @Override
             public void onError(String error) {
+                if (isFinishing() || isDestroyed()) return;
                 Log.e(TAG, "Error loading series: " + error);
                 Toast.makeText(MainActivity.this, R.string.error_loading_series, Toast.LENGTH_SHORT).show();
                 progressBar.setVisibility(View.GONE);

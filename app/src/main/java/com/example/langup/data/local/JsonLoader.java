@@ -49,6 +49,23 @@ public class JsonLoader {
      * @param callback Callback для обработки результата
      */
     public void loadSeries(SeriesCallback callback) {
+        // Parsing all scene files takes noticeable time on slower devices,
+        // so do it off the main thread and deliver the result back on it.
+        android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
+        new Thread(() -> loadSeriesBlocking(new SeriesCallback() {
+            @Override
+            public void onSuccess(List<Series> series) {
+                main.post(() -> callback.onSuccess(series));
+            }
+
+            @Override
+            public void onError(String error) {
+                main.post(() -> callback.onError(error));
+            }
+        }), "series-loader").start();
+    }
+
+    private void loadSeriesBlocking(SeriesCallback callback) {
         try {
             List<Series> allSeries = new ArrayList<>();
             String[] files = context.getAssets().list(SERIES_DIR);
