@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.example.langup">
+    package="com.dmysyq.langup">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
@@ -11,7 +11,7 @@
     <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
 
     <application
-        android:name=".presentation.ui.main.LangUpApplication"
+        android:name="com.dmysyq.langup.presentation.ui.main.LangUpApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -22,34 +22,34 @@
         android:theme="@style/Theme.LangUp"
         tools:targetApi="31">
         <activity
-            android:name=".presentation.ui.profile.SettingsActivity"
+            android:name="com.dmysyq.langup.presentation.ui.profile.SettingsActivity"
             android:exported="false"
             android:theme="@style/Theme.LangUp.SeriesActivity"/>
         <activity
-            android:name=".presentation.ui.profile.AboutAuthorsActivity"
+            android:name="com.dmysyq.langup.presentation.ui.profile.AboutAuthorsActivity"
             android:exported="false"
             android:theme="@style/Theme.LangUp.SettingsActivity"/>
         <activity
-            android:name=".presentation.ui.profile.UserProfileActivity"
+            android:name="com.dmysyq.langup.presentation.ui.profile.UserProfileActivity"
             android:exported="false"
             android:theme="@style/Theme.LangUp.UserProfileActivity" />
         <activity
-            android:name=".presentation.ui.auth.SignUpActivity"
+            android:name="com.dmysyq.langup.presentation.ui.auth.SignUpActivity"
             android:exported="false"
             android:theme="@style/Theme.LangUp.SigninActivity" />
         <activity
-            android:name=".presentation.ui.auth.LoginActivity"
+            android:name="com.dmysyq.langup.presentation.ui.auth.LoginActivity"
             android:exported="false"
             android:theme="@style/Theme.LangUp.LoginActivity" />
         <activity
-            android:name=".presentation.ui.auth.WelcomeActivity"
+            android:name="com.dmysyq.langup.presentation.ui.auth.WelcomeActivity"
             android:exported="false"
             android:theme="@style/Theme.LangUp.WelcomeActivity" />
         <activity
-            android:name=".presentation.ui.main.MainActivity"
+            android:name="com.dmysyq.langup.presentation.ui.main.MainActivity"
             android:exported="false" />
         <activity
-            android:name=".presentation.ui.auth.StartupActivity"
+            android:name="com.dmysyq.langup.presentation.ui.auth.StartupActivity"
             android:theme="@style/Theme.LangUp.Splash"
             android:exported="true">
             <intent-filter>
@@ -58,30 +58,30 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".presentation.ui.level.LevelSelectionActivity"
+            android:name="com.dmysyq.langup.presentation.ui.level.LevelSelectionActivity"
             android:exported="false"
             android:theme="@style/Theme.LangUp" />
         <activity
-            android:name=".presentation.ui.questions.QuestionsActivity"
+            android:name="com.dmysyq.langup.presentation.ui.questions.QuestionsActivity"
             android:exported="false"
             android:theme="@style/Theme.LangUp" />
         <activity
-            android:name=".presentation.ui.vocabulary.VocabularyActivity"
+            android:name="com.dmysyq.langup.presentation.ui.vocabulary.VocabularyActivity"
             android:exported="false"
             android:theme="@style/Theme.LangUp" />
         <activity
-            android:name=".presentation.ui.grammar.GrammarActivity"
+            android:name="com.dmysyq.langup.presentation.ui.grammar.GrammarActivity"
             android:exported="false"
             android:theme="@style/Theme.LangUp" />
         <activity
-            android:name=".presentation.ui.transcript.TranscriptActivity"
+            android:name="com.dmysyq.langup.presentation.ui.transcript.TranscriptActivity"
             android:exported="false"
             android:theme="@style/Theme.LangUp" />
         <activity
-            android:name=".presentation.ui.premium.PremiumContentActivity"
+            android:name="com.dmysyq.langup.presentation.ui.premium.PremiumContentActivity"
             android:exported="false"
             android:theme="@style/Theme.LangUp" />
-        <activity android:name=".presentation.ui.premium.SubscribeActivity" />
+        <activity android:name="com.dmysyq.langup.presentation.ui.premium.SubscribeActivity" />
 
         <meta-data
             android:name="preloaded_fonts"

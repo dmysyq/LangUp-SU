@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.langup"
+    namespace = "com.dmysyq.langup"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.example.langup"
+        applicationId = "com.dmysyq.langup"
         minSdk = 26
         targetSdk = 34
         versionCode = 1
