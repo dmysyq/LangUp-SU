@@ -75,6 +75,10 @@ The output data of the mobile application includes:
 - Messages adapt to the situation: streak at risk 🔥, long absence, or a friendly nudge. Tapping opens the app.
 - Can be turned off in *Settings → Daily reminders*; *Send a test reminder* shows one immediately. Android 13+ asks for the notification permission on the home screen.
 
+### Demo video
+
+`docs/LangUp_demo.mp4` (1920×1080, about 3.5 minutes) walks through every scenario: onboarding and sign-up, the home screen with language chips and filters, a scene with vocabulary, questions, grammar and transcript, the profile, settings with a test reminder notification, and logging out and back in. It was recorded on an Android emulator; idle waiting time is shortened.
+
 ## Program Components
 
 The application consists of the following activities and classes:
