@@ -62,8 +62,11 @@ public class VocabularyActivity extends BaseActivity {
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            titleTextView.setText(title);
+            String section = getString(R.string.vocabulary);
+            getSupportActionBar().setTitle(Character.toUpperCase(section.charAt(0)) + section.substring(1));
+            getSupportActionBar().setSubtitle(title);
         }
+        titleTextView.setVisibility(android.view.View.GONE);
     }
 
     private void setupRecyclerView() {
@@ -89,6 +92,10 @@ public class VocabularyActivity extends BaseActivity {
     }
 
     private void toggleTranslation() {
+        android.transition.TransitionManager.beginDelayedTransition(vocabularyRecyclerView,
+                new android.transition.AutoTransition().setDuration(220));
+        android.view.View button = findViewById(R.id.translateButton);
+        button.animate().rotationBy(180f).setDuration(300).start();
         if (adapter != null) {
             adapter.toggleTranslation();
         }

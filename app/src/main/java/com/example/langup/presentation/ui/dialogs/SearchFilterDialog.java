@@ -75,14 +75,14 @@ public class SearchFilterDialog extends Dialog {
             if (intValue == 0) {
                 difficultyValue.setText(R.string.all_levels);
             } else {
-                difficultyValue.setText(String.valueOf(intValue));
+                difficultyValue.setText(levelLabel(intValue));
             }
         });
 
         if (difficultySlider.getValue() == 0) {
             difficultyValue.setText(R.string.all_levels);
         } else {
-            difficultyValue.setText(String.valueOf((int) difficultySlider.getValue()));
+            difficultyValue.setText(levelLabel((int) difficultySlider.getValue()));
         }
     }
 
@@ -97,8 +97,8 @@ public class SearchFilterDialog extends Dialog {
                 getContext().getString(R.string.other_accent)
         };
         ArrayAdapter<String> accentAdapter = new ArrayAdapter<>(
-                getContext(), android.R.layout.simple_spinner_item, accents);
-        accentAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+                getContext(), R.layout.spinner_item, accents);
+        accentAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item);
         accentSpinner.setAdapter(accentAdapter);
 
         String[] sources = new String[]{
@@ -110,8 +110,8 @@ public class SearchFilterDialog extends Dialog {
                 "Disney+"
         };
         ArrayAdapter<String> sourceAdapter = new ArrayAdapter<>(
-                getContext(), android.R.layout.simple_spinner_item, sources);
-        sourceAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+                getContext(), R.layout.spinner_item, sources);
+        sourceAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item);
         sourceSpinner.setAdapter(sourceAdapter);
     }
 
@@ -151,7 +151,7 @@ public class SearchFilterDialog extends Dialog {
         if (savedDifficulty == 0) {
             difficultyValue.setText(R.string.all_levels);
         } else {
-            difficultyValue.setText(String.valueOf(savedDifficulty));
+            difficultyValue.setText(levelLabel(savedDifficulty));
         }
 
         if (!savedAccent.isEmpty()) {
@@ -188,4 +188,9 @@ public class SearchFilterDialog extends Dialog {
         accentSpinner.setSelection(0);
         sourceSpinner.setSelection(0);
     }
-} 
+
+    private static String levelLabel(int difficulty) {
+        String[] levels = {"A1", "A2", "B1", "B2", "C1", "C2"};
+        return difficulty >= 1 && difficulty <= levels.length ? levels[difficulty - 1] : String.valueOf(difficulty);
+    }
+}

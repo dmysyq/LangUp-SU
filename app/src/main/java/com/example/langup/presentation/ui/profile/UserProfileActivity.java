@@ -89,6 +89,10 @@ public class UserProfileActivity extends BaseActivity {
         checkSubscription();
 
         setupClickListeners();
+
+        if (savedInstanceState == null) {
+            com.example.langup.presentation.util.Anim.staggerChildren(findViewById(R.id.profileContent), 40, 60);
+        }
     }
 
     private void initializeViews() {
@@ -358,7 +362,10 @@ public class UserProfileActivity extends BaseActivity {
 
     private void logout() {
         mAuth.signOut();
-        startActivity(new Intent(this, LoginActivity.class));
+        new com.example.langup.data.repository.AuthManager(this).setLoggedIn(false);
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
         finish();
     }
 
@@ -418,12 +425,13 @@ public class UserProfileActivity extends BaseActivity {
 
     private void updateSubscriptionUI(Subscription subscription) {
         if (subscription != null && subscription.isActive()) {
-            subscriptionStatus.setText("Подписка: Активна");
-            subscriptionDate.setText("Срок подписки: " + subscription.getEndDate().toDate().toString());
+            subscriptionStatus.setText(R.string.subscription_active);
+            subscriptionDate.setText(getString(R.string.subscription_until,
+                    java.text.DateFormat.getDateInstance().format(subscription.getEndDate().toDate())));
             subscribeButton.setVisibility(View.GONE);
         } else {
-            subscriptionStatus.setText("Подписка: Нет");
-            subscriptionDate.setText("Срок подписки: -");
+            subscriptionStatus.setText(R.string.subscription_none);
+            subscriptionDate.setText(R.string.subscription_hint);
             subscribeButton.setVisibility(View.VISIBLE);
         }
     }

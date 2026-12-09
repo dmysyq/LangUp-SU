@@ -1,61 +1,83 @@
 package com.example.langup.presentation.ui.main;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuItem;
+import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
-import android.widget.ProgressBar;
-import android.widget.Toast;
 import android.view.ViewGroup;
-import android.widget.ImageButton;
+import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Spinner;
-import android.widget.AdapterView;
-import android.widget.LinearLayout;
+import android.widget.Toast;
 
-import androidx.appcompat.widget.Toolbar;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.langup.domain.model.Series;
-import com.example.langup.presentation.adapter.SeriesAdapter;
-import com.example.langup.presentation.ui.profile.UserProfileActivity;
-import com.example.langup.presentation.ui.profile.SettingsActivity;
-import com.example.langup.presentation.ui.auth.WelcomeActivity;
 import com.example.langup.R;
-import com.example.langup.presentation.ui.dialogs.SearchFilterDialog;
-import com.google.firebase.auth.FirebaseAuth;
+import com.example.langup.data.local.ActivityTracker;
 import com.example.langup.data.local.JsonLoader;
-import com.example.langup.presentation.ui.level.LevelSelectionActivity;
-import com.google.gson.Gson;
-import com.example.langup.presentation.base.BaseActivity;
-import com.example.langup.presentation.adapter.LanguageSelectorAdapter;
-import com.example.langup.presentation.model.LanguageItem;
 import com.example.langup.data.repository.SubscriptionManager;
+import com.example.langup.domain.model.Series;
 import com.example.langup.domain.model.Subscription;
+import com.example.langup.presentation.adapter.SeriesAdapter;
+import com.example.langup.presentation.base.BaseActivity;
+import com.example.langup.presentation.ui.auth.WelcomeActivity;
+import com.example.langup.presentation.ui.dialogs.SearchFilterDialog;
+import com.example.langup.presentation.ui.level.LevelSelectionActivity;
 import com.example.langup.presentation.ui.premium.SubscribeActivity;
+import com.example.langup.presentation.ui.profile.SettingsActivity;
+import com.example.langup.presentation.ui.profile.UserProfileActivity;
+import com.example.langup.presentation.util.Anim;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.chip.Chip;
+import com.google.android.material.chip.ChipGroup;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.gson.Gson;
 
 import java.util.ArrayList;
 import java.util.List;
-import android.util.Log;
-
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-public class MainActivity extends BaseActivity implements SeriesAdapter.OnSeriesClickListener, SearchFilterDialog.OnSearchFilterListener {
+/**
+ * Home screen: greeting + streak, a short "how it works" hint, the language
+ * the user is learning and the grid of scenes to study.
+ */
+public class MainActivity extends BaseActivity implements SeriesAdapter.OnSeriesClickListener,
+        SearchFilterDialog.OnSearchFilterListener {
     private static final String TAG = "MainActivity";
+    private static final int REQUEST_SUBSCRIBE = 102;
+    private static final int REQUEST_NOTIFICATIONS = 103;
+    private static final String PREF_ASKED_NOTIFICATIONS = "asked_notifications";
+
+    private static final String[] LANG_CODES = {"en", "es", "fr", "ru", "kk"};
+    private static final int[] LANG_NAMES = {R.string.lang_name_en, R.string.lang_name_es,
+            R.string.lang_name_fr, R.string.lang_name_ru, R.string.lang_name_kk};
+    private static final int[] LANG_FLAGS = {R.drawable.ic_flag_us, R.drawable.ic_flag_es,
+            R.drawable.ic_flag_fr, R.drawable.ic_flag_ru, R.drawable.ic_flag_kk};
+
     private SeriesAdapter adapter;
+    private RecyclerView recyclerView;
     private ProgressBar progressBar;
-    private Toolbar toolbar;
+    private TextView sceneCount;
+    private TextView emptyText;
+    private MaterialButton filterButton;
+    private BottomNavigationView bottomNav;
+    private ActivityTracker tracker;
+    private SubscriptionManager subscriptionManager;
+
     private List<Series> allSeries = new ArrayList<>();
     private int selectedDifficulty = 0;
     private String selectedAccent = "";
     private String selectedSource = "";
     private String currentLanguage = "en";
-    private MenuItem filterMenuItem;
-    private SubscriptionManager subscriptionManager;
-    private static final int REQUEST_SUBSCRIBE = 102;
 
     @Override
     protected int getLayoutResourceId() {
@@ -65,155 +87,162 @@ public class MainActivity extends BaseActivity implements SeriesAdapter.OnSeries
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        
+
         if (FirebaseAuth.getInstance().getCurrentUser() == null) {
             startActivity(new Intent(this, WelcomeActivity.class));
             finish();
             return;
         }
-        
-        initializeViews();
-        setupToolbar();
-        setupNavigation();
-        setupLanguageSelector();
+
+        tracker = new ActivityTracker(this);
         subscriptionManager = new SubscriptionManager(this);
+
+        initializeViews();
+        setupHeader();
+        setupLanguageChips();
+        setupNavigation();
         loadSeries();
+        maybeAskForNotifications();
+
+        if (savedInstanceState == null) {
+            Anim.staggerChildren(findViewById(R.id.header), 60, 70);
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (bottomNav != null) {
+            bottomNav.getMenu().findItem(R.id.nav_home).setChecked(true);
+        }
+        updateStreak();
     }
 
     private void initializeViews() {
-        toolbar = findViewById(R.id.toolbar);
-        RecyclerView recyclerView = findViewById(R.id.recyclerView);
+        recyclerView = findViewById(R.id.recyclerView);
         progressBar = findViewById(R.id.progressBar);
+        sceneCount = findViewById(R.id.sceneCount);
+        emptyText = findViewById(R.id.emptyText);
+        filterButton = findViewById(R.id.filterButton);
+        bottomNav = findViewById(R.id.bottomNav);
 
         recyclerView.setLayoutManager(new GridLayoutManager(this, 2));
         adapter = new SeriesAdapter(new ArrayList<>(), this);
         recyclerView.setAdapter(adapter);
+
+        filterButton.setOnClickListener(v -> showSearchFilterDialog());
     }
 
-    private void setupToolbar() {
-        setSupportActionBar(toolbar);
-        Objects.requireNonNull(getSupportActionBar()).setDisplayShowTitleEnabled(false);
-        
-        LinearLayout toolbarLayout = new LinearLayout(this);
-        toolbarLayout.setLayoutParams(new Toolbar.LayoutParams(
-            Toolbar.LayoutParams.MATCH_PARENT,
-            Toolbar.LayoutParams.WRAP_CONTENT
-        ));
-        toolbarLayout.setOrientation(LinearLayout.HORIZONTAL);
-
-        Spinner languageSpinner = findViewById(R.id.languageSpinner);
-        if (languageSpinner != null && languageSpinner.getParent() != null) {
-            ((ViewGroup) languageSpinner.getParent()).removeView(languageSpinner);
-            LinearLayout.LayoutParams spinnerParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            );
-            spinnerParams.setMarginStart(16);
-            languageSpinner.setLayoutParams(spinnerParams);
-            toolbarLayout.addView(languageSpinner);
+    private void setupHeader() {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        String name = null;
+        if (user != null) {
+            name = user.getDisplayName();
+            if (TextUtils.isEmpty(name) && user.getEmail() != null) {
+                // "aruzhan.k@mail.com" -> "Aruzhan"
+                String local = user.getEmail().split("@")[0].split("[._+\\-]")[0];
+                name = local.isEmpty() ? null
+                        : Character.toUpperCase(local.charAt(0)) + local.substring(1);
+            }
+        }
+        TextView greeting = findViewById(R.id.greetingText);
+        if (!TextUtils.isEmpty(name)) {
+            String firstName = name.trim().split("\\s+")[0];
+            greeting.setText(getString(R.string.home_greeting, firstName));
         }
 
-        TextView titleView = new TextView(this);
-        titleView.setText(R.string.app_name);
-        LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.WRAP_CONTENT,
-            LinearLayout.LayoutParams.WRAP_CONTENT
-        );
-        titleParams.gravity = android.view.Gravity.CENTER;
-        titleParams.leftMargin = 248;
-        titleParams.rightMargin = 248;
-        titleView.setLayoutParams(titleParams);
-        titleView.setTextAppearance(com.google.android.material.R.style.TextAppearance_MaterialComponents_Headline6);
-        titleView.setTextColor(getResources().getColor(R.color.text_tertiary_light, null));
-        titleView.setTextSize(20);
-        toolbarLayout.addView(titleView);
+        View howCard = findViewById(R.id.howItWorksCard);
+        if (tracker.isHowItWorksSeen()) {
+            howCard.setVisibility(View.GONE);
+        }
+        findViewById(R.id.howItWorksDismiss).setOnClickListener(v -> {
+            tracker.setHowItWorksSeen();
+            howCard.animate().alpha(0f).translationY(-howCard.getHeight() / 4f).setDuration(220)
+                    .withEndAction(() -> howCard.setVisibility(View.GONE)).start();
+        });
 
-        toolbar.addView(toolbarLayout);
+        findViewById(R.id.streakPill).setOnClickListener(v -> Anim.pulse(v));
+    }
+
+    private void updateStreak() {
+        if (tracker == null) return;
+        TextView streakText = findViewById(R.id.streakText);
+        Anim.countUp(streakText, tracker.getStreak(), "%d");
+        Anim.pulse(findViewById(R.id.streakIcon));
+    }
+
+    private void setupLanguageChips() {
+        ChipGroup group = findViewById(R.id.languageChips);
+        for (int i = 0; i < LANG_CODES.length; i++) {
+            Chip chip = new Chip(this);
+            chip.setId(View.generateViewId());
+            chip.setTag(LANG_CODES[i]);
+            chip.setText(LANG_NAMES[i]);
+            chip.setCheckable(true);
+            chip.setChipIconResource(LANG_FLAGS[i]);
+            chip.setChipIconVisible(true);
+            chip.setChipIconTint(null);
+            chip.setChipIconSize(getResources().getDisplayMetrics().density * 18);
+            chip.setIconStartPadding(getResources().getDisplayMetrics().density * 6);
+            group.addView(chip, new ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            if (LANG_CODES[i].equals(currentLanguage)) {
+                chip.setChecked(true);
+            }
+        }
+        group.setOnCheckedStateChangeListener((g, checkedIds) -> {
+            if (checkedIds.isEmpty()) return;
+            Chip chip = g.findViewById(checkedIds.get(0));
+            currentLanguage = (String) chip.getTag();
+            if (!"en".equals(currentLanguage)) {
+                selectedDifficulty = 0;
+                selectedAccent = "";
+                selectedSource = "";
+            }
+            updateFilterButtonState();
+            applyFilters();
+        });
+        updateFilterButtonState();
     }
 
     private void setupNavigation() {
-        ImageButton homeButton = findViewById(R.id.nav_home);
-        ImageButton profileButton = findViewById(R.id.nav_profile);
-        ImageButton settingsButton = findViewById(R.id.nav_settings);
-
-        homeButton.setOnClickListener(v -> {
-            // Handle home button click
-        });
-
-        profileButton.setOnClickListener(v -> {
-            startActivity(new Intent(this, UserProfileActivity.class));
-        });
-
-        settingsButton.setOnClickListener(v -> {
-            startActivity(new Intent(this, SettingsActivity.class));
-        });
-    }
-
-    private void setupLanguageSelector() {
-        List<LanguageItem> languageItems = new ArrayList<>();
-        languageItems.add(new LanguageItem("en", R.drawable.ic_flag_us));
-        languageItems.add(new LanguageItem("ru", R.drawable.ic_flag_ru));
-        languageItems.add(new LanguageItem("fr", R.drawable.ic_flag_fr));
-        languageItems.add(new LanguageItem("es", R.drawable.ic_flag_es));
-        languageItems.add(new LanguageItem("kk", R.drawable.ic_flag_kk));
-
-        Spinner languageSpinner = findViewById(R.id.languageSpinner);
-        LanguageSelectorAdapter adapter = new LanguageSelectorAdapter(this, languageItems);
-        languageSpinner.setAdapter(adapter);
-
-        languageSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                LanguageItem selectedItem = (LanguageItem) parent.getItemAtPosition(position);
-                currentLanguage = selectedItem.getCode();
-                filterSeriesByLanguage(currentLanguage);
-                updateFilterButtonState();
+        bottomNav.setSelectedItemId(R.id.nav_home);
+        bottomNav.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.nav_profile) {
+                startActivity(new Intent(this, UserProfileActivity.class));
+                return false;
+            } else if (id == R.id.nav_settings) {
+                startActivity(new Intent(this, SettingsActivity.class));
+                return false;
             }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) {
-            }
+            recyclerView.smoothScrollToPosition(0);
+            return true;
         });
+        bottomNav.setOnItemReselectedListener(item -> recyclerView.smoothScrollToPosition(0));
     }
 
     private void updateFilterButtonState() {
-        if (filterMenuItem != null) {
-            boolean isEnglish = "en".equals(currentLanguage);
-            filterMenuItem.setEnabled(isEnglish);
-            filterMenuItem.setVisible(isEnglish);
-            
-            if (!isEnglish) {
-                onResetFilters();
-            }
-        }
-    }
-
-    private void filterSeriesByLanguage(String languageCode) {
-        List<Series> filteredSeries = allSeries.stream()
-            .filter(series -> {
-                String lang = series.getMetadata().getLang();
-                return lang != null && lang.equals(languageCode);
-            })
-            .collect(Collectors.toList());
-        adapter.updateSeries(filteredSeries);
+        boolean isEnglish = "en".equals(currentLanguage);
+        filterButton.setVisibility(isEnglish ? View.VISIBLE : View.GONE);
     }
 
     private void loadSeries() {
         progressBar.setVisibility(View.VISIBLE);
-        
+
         JsonLoader jsonLoader = new JsonLoader(this);
         jsonLoader.loadSeries(new JsonLoader.SeriesCallback() {
             @Override
             public void onSuccess(List<Series> series) {
                 allSeries = series;
-                Log.d("MainActivity", "Loaded " + series.size() + " series");
+                Log.d(TAG, "Loaded " + series.size() + " series");
                 applyFilters();
                 progressBar.setVisibility(View.GONE);
             }
 
             @Override
             public void onError(String error) {
-                Log.e("MainActivity", "Error loading series: " + error);
+                Log.e(TAG, "Error loading series: " + error);
                 Toast.makeText(MainActivity.this, R.string.error_loading_series, Toast.LENGTH_SHORT).show();
                 progressBar.setVisibility(View.GONE);
             }
@@ -221,50 +250,42 @@ public class MainActivity extends BaseActivity implements SeriesAdapter.OnSeries
     }
 
     private void applyFilters() {
-        if (!"en".equals(currentLanguage)) {
-            return;
-        }
+        boolean isEnglish = "en".equals(currentLanguage);
+        List<Series> filtered = allSeries.stream()
+                .filter(series -> {
+                    String lang = series.getMetadata().getLang();
+                    if (lang == null || !lang.equals(currentLanguage)) return false;
+                    if (!isEnglish) return true;
+                    return (selectedDifficulty == 0 || series.getMetadata().getDifficulty() == selectedDifficulty)
+                            && (selectedAccent.isEmpty() || selectedAccent.equals(series.getMetadata().getAccent()))
+                            && (selectedSource.isEmpty() || selectedSource.equals(series.getMetadata().getSource()));
+                })
+                .collect(Collectors.toList());
 
-        Log.d("MainActivity", "Applying filters: difficulty=" + selectedDifficulty + 
-              ", accent='" + selectedAccent + "', source='" + selectedSource + "'");
-        
-        List<Series> filteredSeries = allSeries.stream()
-            .filter(series -> {
-                String lang = series.getMetadata().getLang();
-                if (lang == null || !lang.equals(currentLanguage)) {
-                    return false;
-                }
-                return (selectedDifficulty == 0 || series.getMetadata().getDifficulty() == selectedDifficulty) &&
-                       (selectedAccent.isEmpty() || series.getMetadata().getAccent().equals(selectedAccent)) &&
-                       (selectedSource.isEmpty() || series.getMetadata().getSource().equals(selectedSource));
-            })
-            .collect(Collectors.toList());
-        
-        Log.d("MainActivity", "Filtered series count: " + filteredSeries.size());
-        adapter.updateSeries(filteredSeries);
-    }
+        adapter.updateSeries(filtered);
+        recyclerView.scheduleLayoutAnimation();
+        sceneCount.setText(getString(R.string.home_scene_count, filtered.size()));
+        emptyText.setVisibility(filtered.isEmpty() ? View.VISIBLE : View.GONE);
 
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.menu_main, menu);
-        filterMenuItem = menu.findItem(R.id.action_filter);
-        updateFilterButtonState();
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == R.id.action_filter) {
-            showSearchFilterDialog();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
+        boolean filtersActive = selectedDifficulty != 0 || !selectedAccent.isEmpty() || !selectedSource.isEmpty();
+        filterButton.setIconTintResource(filtersActive ? R.color.accent_dark : R.color.on_primary_container);
     }
 
     private void showSearchFilterDialog() {
         SearchFilterDialog dialog = new SearchFilterDialog(this, this);
-        Objects.requireNonNull(dialog.getWindow()).setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         dialog.show();
+        Objects.requireNonNull(dialog.getWindow()).setLayout(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+    }
+
+    private void maybeAskForNotifications() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return;
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                == PackageManager.PERMISSION_GRANTED) return;
+        SharedPreferences prefs = getSharedPreferences("langup_activity", MODE_PRIVATE);
+        if (prefs.getBoolean(PREF_ASKED_NOTIFICATIONS, false)) return;
+        prefs.edit().putBoolean(PREF_ASKED_NOTIFICATIONS, true).apply();
+        requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQUEST_NOTIFICATIONS);
     }
 
     @Override
@@ -278,7 +299,8 @@ public class MainActivity extends BaseActivity implements SeriesAdapter.OnSeries
 
                 @Override
                 public void onError(String error) {
-                    Toast.makeText(MainActivity.this, R.string.premium_content_requires_subscription, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(MainActivity.this, R.string.premium_content_requires_subscription,
+                            Toast.LENGTH_SHORT).show();
                     openSubscribeActivity();
                 }
             });
@@ -295,6 +317,8 @@ public class MainActivity extends BaseActivity implements SeriesAdapter.OnSeries
         intent.putExtra("difficulty", series.getMetadata().getDifficulty());
         intent.putExtra("accent", series.getMetadata().getAccent());
         intent.putExtra("video_url", series.getMetadata().getVideoUrl());
+        intent.putExtra("image_url", series.getMetadata().getImageUrl());
+        intent.putExtra("source", series.getMetadata().getSource());
 
         String transcript = "";
         if (series.getContent() != null && series.getContent().getTranscript() != null) {
@@ -311,13 +335,11 @@ public class MainActivity extends BaseActivity implements SeriesAdapter.OnSeries
             intent.putExtra("questions", "[]");
             intent.putExtra("grammar", "[]");
         }
-
-        Log.d(TAG, "Starting LevelSelectionActivity with series ID: " + series.getId());
         startActivity(intent);
     }
 
     private void openSubscribeActivity() {
-        Intent intent = new Intent(this, com.example.langup.presentation.ui.premium.SubscribeActivity.class);
+        Intent intent = new Intent(this, SubscribeActivity.class);
         startActivityForResult(intent, REQUEST_SUBSCRIBE);
     }
 

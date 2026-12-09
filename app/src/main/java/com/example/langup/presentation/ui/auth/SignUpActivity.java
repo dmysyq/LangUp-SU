@@ -65,6 +65,10 @@ public class SignUpActivity extends BaseActivity implements AuthManager.TokenRef
 
         initializeViews();
         setupClickListeners();
+
+        if (savedInstanceState == null) {
+            com.example.langup.presentation.util.Anim.staggerChildren(findViewById(R.id.formContainer), 60, 45);
+        }
     }
 
     private void initializeViews() {
@@ -122,7 +126,15 @@ public class SignUpActivity extends BaseActivity implements AuthManager.TokenRef
                     if (task.isSuccessful()) {
                         saveUserData(name, email);
                         authManager.setLoggedIn(true);
-                        startMainActivity();
+                        // Store the name on the account so the home screen can greet the user.
+                        com.google.firebase.auth.FirebaseUser user = firebaseAuth.getCurrentUser();
+                        if (user != null) {
+                            user.updateProfile(new com.google.firebase.auth.UserProfileChangeRequest.Builder()
+                                            .setDisplayName(name).build())
+                                    .addOnCompleteListener(this, t -> startMainActivity());
+                        } else {
+                            startMainActivity();
+                        }
                     } else {
                         signUpButton.setEnabled(true);
                         String errorMessage = getErrorMessage(task.getException());
@@ -134,26 +146,32 @@ public class SignUpActivity extends BaseActivity implements AuthManager.TokenRef
     private boolean validateInput(String name, String email, String password, String confirmPassword) {
         if (TextUtils.isEmpty(name)) {
             nameEditText.setError(getString(R.string.error_field_required));
+            com.example.langup.presentation.util.Anim.shake(nameEditText);
             return false;
         }
         if (TextUtils.isEmpty(email)) {
             emailEditText.setError(getString(R.string.error_field_required));
+            com.example.langup.presentation.util.Anim.shake(emailEditText);
             return false;
         }
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             emailEditText.setError(getString(R.string.error_invalid_email));
+            com.example.langup.presentation.util.Anim.shake(emailEditText);
             return false;
         }
         if (TextUtils.isEmpty(password)) {
             passwordEditText.setError(getString(R.string.error_field_required));
+            com.example.langup.presentation.util.Anim.shake(passwordEditText);
             return false;
         }
         if (password.length() < 6) {
             passwordEditText.setError(getString(R.string.error_invalid_password));
+            com.example.langup.presentation.util.Anim.shake(passwordEditText);
             return false;
         }
         if (!password.equals(confirmPassword)) {
             confirmPasswordEditText.setError(getString(R.string.error_passwords_dont_match));
+            com.example.langup.presentation.util.Anim.shake(confirmPasswordEditText);
             return false;
         }
         return true;

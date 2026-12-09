@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Language names are shown in their own language everywhere. -->
+    <string name="lang_name_en" translatable="false">English</string>
+    <string name="lang_name_ru" translatable="false">Русский</string>
+    <string name="lang_name_fr" translatable="false">Français</string>
+    <string name="lang_name_es" translatable="false">Español</string>
+    <string name="lang_name_kk" translatable="false">Қазақша</string>
+</resources>

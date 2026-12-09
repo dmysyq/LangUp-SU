@@ -3,11 +3,17 @@ package com.example.langup.presentation.ui.profile;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.Spinner;
 import android.widget.Toast;
 import androidx.appcompat.widget.SwitchCompat;
+
+import com.example.langup.data.local.ActivityTracker;
+import com.example.langup.notifications.ReminderNotifier;
+import com.example.langup.notifications.ReminderScheduler;
+import com.example.langup.presentation.util.Anim;
 
 import com.example.langup.R;
 import com.example.langup.presentation.base.BaseActivity;
@@ -20,7 +26,9 @@ public class SettingsActivity extends BaseActivity {
     private SwitchCompat vibrationSwitch;
     private Spinner languageSpinner;
     private ImageButton backButton;
-    private ImageButton aboutAuthorsButton;
+    private View aboutAuthorsButton;
+    private SwitchCompat remindersSwitch;
+    private ActivityTracker tracker;
     private Button saveButton;
     private LocaleManager localeManager;
 
@@ -35,10 +43,16 @@ public class SettingsActivity extends BaseActivity {
 
         preferences = getSharedPreferences("LangUpSettings", MODE_PRIVATE);
         localeManager = new LocaleManager();
+        tracker = new ActivityTracker(this);
         initializeViews();
         setupSpinner();
         loadSettings();
         setupListeners();
+        setupReminders();
+
+        if (savedInstanceState == null) {
+            Anim.staggerChildren(findViewById(R.id.settingsContent), 40, 60);
+        }
     }
 
     private void initializeViews() {
@@ -86,6 +100,28 @@ public class SettingsActivity extends BaseActivity {
         aboutAuthorsButton.setOnClickListener(v ->
                 startActivity(new Intent(SettingsActivity.this, AboutAuthorsActivity.class)));
         saveButton.setOnClickListener(v -> saveSettings());
+    }
+
+    private void setupReminders() {
+        remindersSwitch = findViewById(R.id.remindersSwitch);
+        remindersSwitch.setChecked(tracker.areRemindersEnabled());
+        remindersSwitch.setOnCheckedChangeListener((button, checked) -> {
+            tracker.setRemindersEnabled(checked);
+            if (checked) {
+                ReminderScheduler.schedule(this);
+            } else {
+                ReminderScheduler.cancel(this);
+            }
+        });
+
+        findViewById(R.id.testReminderButton).setOnClickListener(v -> {
+            if (ReminderNotifier.show(this, tracker)) {
+                Toast.makeText(this, R.string.reminder_sent, Toast.LENGTH_SHORT).show();
+            } else {
+                Anim.shake(v);
+                Toast.makeText(this, R.string.notif_permission_denied, Toast.LENGTH_LONG).show();
+            }
+        });
     }
 
     private void saveSettings() {

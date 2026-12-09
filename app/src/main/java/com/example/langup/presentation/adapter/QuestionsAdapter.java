@@ -13,7 +13,10 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.langup.R;
 import com.example.langup.domain.model.SeriesContent.Question;
+import com.example.langup.presentation.util.Anim;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.checkbox.MaterialCheckBox;
+import com.google.android.material.radiobutton.MaterialRadioButton;
 import java.util.ArrayList;
 import java.util.List;
 import android.util.Log;
@@ -39,9 +42,9 @@ public class QuestionsAdapter extends RecyclerView.Adapter<QuestionsAdapter.Ques
     @Override
     public void onBindViewHolder(@NonNull QuestionViewHolder holder, int position) {
         Question question = questions.get(position);
-        Log.d(TAG, String.format("onBindViewHolder: Binding question at position %d: id=%s, type=%s",
-            position, question.getId(), question.getType()));
         
+        holder.questionNumber.setText(holder.itemView.getContext()
+                .getString(R.string.question_number, position + 1));
         holder.questionTextView.setText(question.getQuestion());
         holder.singleChoiceGroup.setOnCheckedChangeListener(null);
         holder.singleChoiceGroup.removeAllViews();
@@ -53,12 +56,12 @@ public class QuestionsAdapter extends RecyclerView.Adapter<QuestionsAdapter.Ques
             holder.multipleChoiceGroup.setVisibility(View.GONE);
             List<RadioButton> radioButtons = new ArrayList<>();
             for (int i = 0; i < question.getOptions().size(); i++) {
-                RadioButton radioButton = new RadioButton(holder.itemView.getContext());
+                RadioButton radioButton = new MaterialRadioButton(holder.itemView.getContext());
                 radioButton.setText(question.getOptions().get(i));
                 radioButton.setId(i);
                 radioButton.setEnabled(!question.isAnswered());
                 radioButtons.add(radioButton);
-                holder.singleChoiceGroup.addView(radioButton);
+                holder.singleChoiceGroup.addView(radioButton, optionParams(holder.itemView));
             }
             if (question.getSelectedAnswer() != null) {
                 RadioButton selected = holder.singleChoiceGroup.findViewById(question.getSelectedAnswer());
@@ -86,7 +89,7 @@ public class QuestionsAdapter extends RecyclerView.Adapter<QuestionsAdapter.Ques
             final int maxSelectable = question.getCorrectAnswers() != null ? question.getCorrectAnswers().size() : 1;
             List<CheckBox> checkBoxes = new ArrayList<>();
             for (int i = 0; i < question.getOptions().size(); i++) {
-                CheckBox checkBox = new CheckBox(holder.itemView.getContext());
+                CheckBox checkBox = new MaterialCheckBox(holder.itemView.getContext());
                 checkBox.setText(question.getOptions().get(i));
                 checkBox.setId(i);
                 checkBox.setEnabled(!question.isAnswered());
@@ -107,7 +110,7 @@ public class QuestionsAdapter extends RecyclerView.Adapter<QuestionsAdapter.Ques
                     boolean hasCheckedOption = checkedCount > 0;
                     holder.checkButton.setEnabled(hasCheckedOption);
                 });
-                holder.multipleChoiceGroup.addView(checkBox);
+                holder.multipleChoiceGroup.addView(checkBox, optionParams(holder.itemView));
             }
             if (question.isAnswered()) {
                 for (int i = 0; i < holder.multipleChoiceGroup.getChildCount(); i++) {
@@ -191,6 +194,11 @@ public class QuestionsAdapter extends RecyclerView.Adapter<QuestionsAdapter.Ques
             }
         }
         holder.checkButton.setEnabled(false);
+        if (isCorrect) {
+            Anim.pulse(holder.itemView);
+        } else {
+            Anim.shake(holder.itemView);
+        }
         if (holder.itemView.getContext() instanceof android.app.Activity) {
             ((android.app.Activity) holder.itemView.getContext()).runOnUiThread(() -> {
                 if (holder.itemView.getContext() instanceof com.example.langup.presentation.ui.questions.QuestionsActivity) {
@@ -201,15 +209,21 @@ public class QuestionsAdapter extends RecyclerView.Adapter<QuestionsAdapter.Ques
     }
 
     private void updateOptionColor(View option, boolean isCorrect, boolean isWarning) {
-        int color;
+        if (option == null) return;
         if (isWarning) {
-            color = ContextCompat.getColor(option.getContext(), R.color.warning_light);
+            option.setBackgroundResource(R.drawable.bg_option_hint);
         } else if (isCorrect) {
-            color = ContextCompat.getColor(option.getContext(), R.color.correct_answer_light);
+            option.setBackgroundResource(R.drawable.bg_option_correct);
         } else {
-            color = ContextCompat.getColor(option.getContext(), R.color.wrong_answer_light);
+            option.setBackgroundResource(R.drawable.bg_option_wrong);
         }
-        option.setBackgroundColor(color);
+    }
+
+    private static LinearLayout.LayoutParams optionParams(View anchor) {
+        LinearLayout.LayoutParams params = new RadioGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.bottomMargin = (int) (8 * anchor.getResources().getDisplayMetrics().density);
+        return params;
     }
 
     @Override
@@ -218,6 +232,7 @@ public class QuestionsAdapter extends RecyclerView.Adapter<QuestionsAdapter.Ques
     }
 
     static class QuestionViewHolder extends RecyclerView.ViewHolder {
+        TextView questionNumber;
         TextView questionTextView;
         RadioGroup singleChoiceGroup;
         LinearLayout multipleChoiceGroup;
@@ -225,6 +240,7 @@ public class QuestionsAdapter extends RecyclerView.Adapter<QuestionsAdapter.Ques
 
         QuestionViewHolder(View itemView) {
             super(itemView);
+            questionNumber = itemView.findViewById(R.id.questionNumber);
             questionTextView = itemView.findViewById(R.id.questionTextView);
             singleChoiceGroup = itemView.findViewById(R.id.singleChoiceGroup);
             multipleChoiceGroup = itemView.findViewById(R.id.multipleChoiceGroup);

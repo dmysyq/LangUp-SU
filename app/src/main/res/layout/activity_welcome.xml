@@ -1,84 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/welcomeRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp"
     android:background="@color/background_primary"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:paddingHorizontal="24dp"
     tools:context=".presentation.ui.auth.WelcomeActivity">
 
-    <TextView
-        android:id="@+id/titleTextView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="128dp"
-        android:fontFamily="@font/inter_medium"
-        android:text="@string/already_have_an_account"
-        android:textColor="@color/text_primary"
-        android:textSize="24sp" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
 
-    <TextView
-        android:id="@+id/existingUserTextView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/titleTextView"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="24dp"
-        android:fontFamily="@font/inter_medium"
-        android:text="@string/pick_up_where_you_left_off"
-        android:textColor="@color/text_secondary"
-        android:textSize="16sp" />
+        <LinearLayout
+            android:id="@+id/welcomeContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="24dp"
+            android:paddingBottom="16dp">
 
-    <Button
-        android:id="@+id/signInButton"
+            <ImageView
+                android:id="@+id/logoImage"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_logo_mark" />
+
+            <TextView
+                android:id="@+id/brandText"
+                style="@style/TextAppearance.LangUp.Overline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/app_name"
+                android:textColor="@color/primary" />
+
+            <TextView
+                android:id="@+id/titleTextView"
+                style="@style/TextAppearance.LangUp.Display"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/welcome_title" />
+
+            <TextView
+                android:id="@+id/subtitleTextView"
+                style="@style/TextAppearance.LangUp.Body1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/welcome_subtitle"
+                android:textColor="@color/text_secondary" />
+
+            <LinearLayout
+                android:id="@+id/stepsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp">
+
+                <include
+                    android:id="@+id/step1"
+                    layout="@layout/item_welcome_step" />
+
+                <include
+                    android:id="@+id/step2"
+                    layout="@layout/item_welcome_step" />
+
+                <include
+                    android:id="@+id/step3"
+                    layout="@layout/item_welcome_step" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/buttonsContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/existingUserTextView"
-        android:layout_marginTop="16dp"
-        android:backgroundTint="@color/button_primary"
-        android:elevation="10px"
-        android:fontFamily="@font/inter_medium"
-        android:text="@string/SIGN_IN"
-        android:textColor="@color/button_text" />
+        android:orientation="vertical"
+        android:paddingTop="8dp"
+        android:paddingBottom="24dp">
 
-    <TextView
-        android:id="@+id/TitleNewUserTextView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/signInButton"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="32dp"
-        android:fontFamily="@font/inter_medium"
-        android:text="@string/New_to_LangUp"
-        android:textColor="@color/text_primary"
-        android:textSize="24sp" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/getStartedButton"
+            style="@style/Button.LangUp.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/welcome_get_started" />
 
-    <TextView
-        android:id="@+id/newUserTextView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/signInButton"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="84dp"
-        android:fontFamily="@font/inter_medium"
-        android:text="@string/start_learning_a_language_now"
-        android:textColor="@color/text_secondary"
-        android:textSize="16sp" />
-
-    <Button
-        android:id="@+id/getStartedButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/newUserTextView"
-        android:layout_marginTop="16dp"
-        android:backgroundTint="@color/background_tertiary"
-        android:fontFamily="@font/inter_medium"
-        android:radius="22dp"
-        android:text="@string/get_started"
-        android:textColor="@color/button_green"
-        app:strokeColor="@color/border_light"
-        app:strokeWidth="1px" />
-
-</RelativeLayout>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/signInButton"
+            style="@style/Button.LangUp.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="52dp"
+            android:text="@string/welcome_have_account" />
+    </LinearLayout>
+</LinearLayout>

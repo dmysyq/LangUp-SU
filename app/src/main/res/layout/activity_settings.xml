@@ -3,141 +3,266 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/background_primary">
+    android:background="@color/background_primary"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <RelativeLayout
+    <!-- Top bar -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:padding="16dp">
-
-        <!-- Заголовок -->
-        <RelativeLayout
-            android:id="@+id/settingsTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp">
-
-            <ImageButton
-                android:id="@+id/backButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:clickable="true"
-                android:src="@drawable/ic_back_arrow"
-                android:background="@color/background_primary"
-                android:padding="10dp"
-                android:layout_alignParentStart="true"/>
-
-            <TextView
-                android:id="@+id/SeriesSelection"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerInParent="true"
-                android:fontFamily="@font/inter_bold"
-                android:foregroundGravity="center"
-                android:text="@string/settings"
-                android:textAppearance="?attr/textAppearanceHeadline6"
-                android:textColor="@color/text_light"
-                android:textSize="20sp" />
-
-            <Button
-                android:id="@+id/saveButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:backgroundTint="@color/white"
-                android:fontFamily="@font/inter_bold"
-                android:text="@string/save"
-                android:textColor="@color/text_blue" />
-
-        </RelativeLayout>
-
-        <!-- Звуковые эффекты -->
-        <androidx.appcompat.widget.SwitchCompat
-            android:id="@+id/soundEffectsSwitch"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/settingsTitle"
-            android:background="@drawable/edittext_background"
-            android:layout_marginTop="24dp"
-            android:checked="true"
-            android:fontFamily="@font/inter_semibold"
-            android:text="@string/sound_effects"
-            android:textSize="16dp"
-            android:padding="16dp"
-            app:thumbTint="#1BB1F7"
-            app:trackTint="#801BB1F7" />
-
-        <!-- Тёмная тема -->
-        <androidx.appcompat.widget.SwitchCompat
-            android:id="@+id/darkModeSwitch"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/soundEffectsSwitch"
-            android:background="@drawable/edittext_background"
-            android:layout_marginTop="24dp"
-            android:checked="false"
-            android:enabled="false"
-            android:fontFamily="@font/inter_semibold"
-            android:text="@string/dark_mode"
-            android:textSize="16dp"
-            android:padding="16dp"
-            app:thumbTint="#1BB1F7"
-            app:trackTint="#801BB1F7" />
-
-        <!-- Вибрация -->
-        <androidx.appcompat.widget.SwitchCompat
-            android:id="@+id/vibrationSwitch"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/darkModeSwitch"
-            android:background="@drawable/edittext_background"
-            android:layout_marginTop="24dp"
-            android:checked="true"
-            android:fontFamily="@font/inter_semibold"
-            android:text="@string/vibration"
-            android:textSize="16dp"
-            android:padding="16dp"
-            app:thumbTint="#1BB1F7"
-            app:trackTint="#801BB1F7" />
-
-        <!-- Язык -->
-        <TextView
-            android:id="@+id/languageTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/vibrationSwitch"
-            android:layout_marginTop="24dp"
-            android:fontFamily="@font/inter_semibold"
-            android:text="@string/language"
-            android:textSize="16dp"
-            android:textColor="@color/text_light" />
-
-        <Spinner
-            android:id="@+id/languageSpinner"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/languageTitle"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/edittext_background"
-            android:padding="16dp"
-            android:spinnerMode="dropdown"
-            android:overlapAnchor="true"
-            android:entries="@array/languages" />
+        android:layout_height="?attr/actionBarSize"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp">
 
         <ImageButton
-            android:id="@+id/aboutAuthorsButton"
-            android:layout_width="wrap_content"
+            android:id="@+id/backButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/text_primary" />
+
+        <TextView
+            android:id="@+id/SeriesSelection"
+            style="@style/TextAppearance.LangUp.Headline2"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_alignParentEnd="true"
-            android:layout_alignParentBottom="true"
-            android:background="@color/background_primary"
-            android:clickable="true"
-            android:focusable="true"
-            android:padding="10dp"
-            android:src="@drawable/ic_help"
-            android:contentDescription="Об авторах" />
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="@string/settings" />
+    </LinearLayout>
 
-    </RelativeLayout>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
+        <LinearLayout
+            android:id="@+id/settingsContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingBottom="24dp">
+
+            <!-- ===== Learning ===== -->
+            <TextView
+                style="@style/TextAppearance.LangUp.Overline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/settings_section_learning" />
+
+            <LinearLayout
+                android:id="@+id/learningCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="72dp"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp">
+
+                    <FrameLayout
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_rounded_tile"
+                        android:backgroundTint="@color/accent_container">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_bell"
+                            app:tint="@color/accent_dark" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/TextAppearance.LangUp.Title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/reminders" />
+
+                        <TextView
+                            style="@style/TextAppearance.LangUp.Body2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/reminders_desc"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/remindersSwitch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        app:thumbTint="@color/switch_thumb_tint"
+                        app:trackTint="@color/switch_track_tint" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="70dp"
+                    android:background="@color/divider" />
+
+                <TextView
+                    android:id="@+id/testReminderButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:drawableEnd="@drawable/ic_chevron_right"
+                    android:drawableTint="@color/text_light"
+                    android:fontFamily="@font/inter_medium"
+                    android:gravity="center_vertical"
+                    android:paddingStart="70dp"
+                    android:paddingEnd="16dp"
+                    android:text="@string/test_reminder"
+                    android:textColor="@color/primary"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <!-- ===== App ===== -->
+            <TextView
+                style="@style/TextAppearance.LangUp.Overline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="8dp"
+                android:text="@string/settings_section_app" />
+
+            <LinearLayout
+                android:id="@+id/appCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical">
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/soundEffectsSwitch"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:checked="true"
+                    android:drawableStart="@drawable/ic_volume"
+                    android:drawablePadding="16dp"
+                    android:drawableTint="@color/text_secondary"
+                    android:fontFamily="@font/inter_medium"
+                    android:paddingHorizontal="16dp"
+                    android:text="@string/sound_effects"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    app:thumbTint="@color/switch_thumb_tint"
+                    app:trackTint="@color/switch_track_tint" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="56dp"
+                    android:background="@color/divider" />
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/vibrationSwitch"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:checked="true"
+                    android:drawableStart="@drawable/ic_vibration"
+                    android:drawablePadding="16dp"
+                    android:drawableTint="@color/text_secondary"
+                    android:fontFamily="@font/inter_medium"
+                    android:paddingHorizontal="16dp"
+                    android:text="@string/vibration"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    app:thumbTint="@color/switch_thumb_tint"
+                    app:trackTint="@color/switch_track_tint" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="56dp"
+                    android:background="@color/divider" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="60dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="8dp">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_globe"
+                        app:tint="@color/text_secondary" />
+
+                    <TextView
+                        android:id="@+id/languageTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:fontFamily="@font/inter_medium"
+                        android:text="@string/language"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp" />
+
+                    <Spinner
+                        android:id="@+id/languageSpinner"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:spinnerMode="dropdown" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ===== About ===== -->
+            <TextView
+                android:id="@+id/aboutAuthorsButton"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_card"
+                android:drawableStart="@drawable/ic_info"
+                android:drawableEnd="@drawable/ic_chevron_right"
+                android:drawablePadding="16dp"
+                android:drawableTint="@color/text_secondary"
+                android:fontFamily="@font/inter_medium"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:text="@string/about_authors"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/saveButton"
+        style="@style/Button.LangUp.Primary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="20dp"
+        android:text="@string/save" />
 </LinearLayout>
