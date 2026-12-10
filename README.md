@@ -94,7 +94,6 @@ The application consists of the following activities and classes:
 <img width="253" height="531" alt="изображение" src="https://github.com/user-attachments/assets/8ed491f5-96c0-41cf-9e2b-1e6a858d580b" />
 <img width="253" height="531" alt="изображение" src="https://github.com/user-attachments/assets/4d3d1aff-4886-4794-b08f-65f16c6a0f8e" />
 <img width="253" height="531" alt="изображение" src="https://github.com/user-attachments/assets/2ee410f2-6fbe-4d0e-9a78-bf2149e5284c" />
-<img width="253" height="531" alt="изображение" src="https://github.com/user-attachments/assets/387c8ef9-6814-4fee-829e-ad420a07bf8e" />
 <img width="253" height="531" alt="изображение" src="https://github.com/user-attachments/assets/922a1ad9-7549-45b1-b0b2-fd761ca544bb" />
 <img width="253" height="531" alt="изображение" src="https://github.com/user-attachments/assets/377eaf1a-f868-441a-be0a-5e3436509a66" />
 <img width="253" height="531" alt="изображение" src="https://github.com/user-attachments/assets/31e447e8-e831-41d0-abe8-06378ff42c66" />
