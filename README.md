@@ -91,12 +91,19 @@ The application consists of the following activities and classes:
 - **UserProfileActivity**: The user profile screen where personal details can be viewed and edited. Uses the `AuthManager` class to manage login status and provides the option to log out.
 - **AuthManager**: Manages user authentication in the app. It maintains information about whether the user is logged in and provides methods for managing this state.
 
-<img width="318" height="709" alt="изображение" src="https://github.com/user-attachments/assets/d1412881-be5e-4dd4-97a0-b5f839b4ee4d" />
-<img width="318" height="709" alt="изображение" src="https://github.com/user-attachments/assets/c4998a8f-f399-48e9-99ef-2d4ff0efcb3a" />
-<img width="318" height="709" alt="изображение" src="https://github.com/user-attachments/assets/5549703d-c9bf-45e5-a5dc-3d338e894f5b" />
-<img width="318" height="709" alt="изображение" src="https://github.com/user-attachments/assets/6b12cc94-f511-4890-baa6-7ea9d9c1b975" />
-<img width="318" height="709" alt="изображение" src="https://github.com/user-attachments/assets/69390bdf-22a1-4bf4-b381-a27a5f815e35" />
-<img width="318" height="709" alt="изображение" src="https://github.com/user-attachments/assets/b0c2a88e-ea41-492a-9231-baf3d217f42d" />
+<img width="253" height="531" alt="изображение" src="https://github.com/user-attachments/assets/8ed491f5-96c0-41cf-9e2b-1e6a858d580b" />
+<img width="253" height="531" alt="изображение" src="https://github.com/user-attachments/assets/4d3d1aff-4886-4794-b08f-65f16c6a0f8e" />
+<img width="253" height="531" alt="изображение" src="https://github.com/user-attachments/assets/2ee410f2-6fbe-4d0e-9a78-bf2149e5284c" />
+<img width="253" height="531" alt="изображение" src="https://github.com/user-attachments/assets/387c8ef9-6814-4fee-829e-ad420a07bf8e" />
+<img width="253" height="531" alt="изображение" src="https://github.com/user-attachments/assets/922a1ad9-7549-45b1-b0b2-fd761ca544bb" />
+<img width="253" height="531" alt="изображение" src="https://github.com/user-attachments/assets/377eaf1a-f868-441a-be0a-5e3436509a66" />
+<img width="253" height="531" alt="изображение" src="https://github.com/user-attachments/assets/31e447e8-e831-41d0-abe8-06378ff42c66" />
+
+
+
+
+
+
 
 
 
